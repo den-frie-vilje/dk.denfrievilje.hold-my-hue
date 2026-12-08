@@ -1,0 +1,10 @@
+node_modules/
+.homeybuild/
+env.json
+# written by tools/bridge.mts: the bridge's address and application key, and the recordings
+.bridge.json
+.events.jsonl
+# written by Homey compose from .homeycompose/drivers
+drivers/*/pair/
+# research reports copied out of agent sessions, the sources for docs/prior-work.md
+.research/

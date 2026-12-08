@@ -1,0 +1,189 @@
+// Turns a switch's presses and releases, as the bridge reports them, into taps, holds and the ticks
+// of a hold. Works with Hue switches report only `initial_press` and `short_release`, and the bridge
+// sends at most one message a second (docs/protocol.md), so a hold is a press whose release has not
+// arrived after more than that second. aiohue detects holds the same way, on its own clock
+// (docs/prior-work.md).
+
+/** One button event as the bridge reports it. */
+export interface ButtonReport {
+  /** Which button. */
+  readonly button: string;
+  /** The bridge's name for the event; only `initial_press` and `short_release` are used. */
+  readonly event: string;
+  /**
+   * The bridge's own time of the event, in milliseconds. Only the difference between two of these
+   * is used, since the bridge's clock and this one are not the same.
+   */
+  readonly updated: number;
+}
+
+/** Why a hold ended. */
+export type HoldEnd =
+  /** The bridge reported the release. */
+  | 'released'
+  /** The hold reached the hold limit before any release arrived. */
+  | 'limit'
+  /** The release can no longer arrive: the event stream dropped, or the button was pressed again. */
+  | 'lost';
+
+/** What the detector tells its listener, in the order it happens. */
+export type HoldEvent =
+  /** A press released before the hold threshold; it arrives up to a second after the release. */
+  | { readonly type: 'pressed'; readonly button: string }
+  /** The button has been held past the hold threshold. */
+  | { readonly type: 'holdStarted'; readonly button: string }
+  /** One tick of a hold: the first comes with the hold's start, the next every tick interval. */
+  | { readonly type: 'held'; readonly button: string; readonly tick: number }
+  /**
+   * The hold ended. `ticksUntilRelease` is how many ticks fit between the press and the release
+   * by the bridge's own times, so a value ramped per tick can be put where it was at the release.
+   */
+  | {
+      readonly type: 'released';
+      readonly button: string;
+      readonly ended: HoldEnd;
+      readonly ticks: number;
+      readonly ticksUntilRelease: number;
+    };
+
+/** The times, in milliseconds, that shape a hold. */
+export interface HoldTiming {
+  /** How long after a press arrives without its release that the press counts as a hold. */
+  readonly holdThreshold: number;
+  /** The time between two ticks of a hold. */
+  readonly tickInterval: number;
+  /** How long after a press arrives that its hold ends, whether or not the release has arrived. */
+  readonly holdLimit: number;
+}
+
+/**
+ * The hold threshold clears the one-second gap between the bridge's messages, measured at 1.00 to
+ * 1.01 s; the limit ends a hold before 7 s, after which the switch's release was never reported
+ * (docs/protocol.md).
+ */
+export const DEFAULT_HOLD_TIMING: HoldTiming = {
+  holdThreshold: 1300,
+  tickInterval: 500,
+  holdLimit: 6000,
+};
+
+type ButtonState =
+  | { readonly kind: 'pressed'; readonly pressedAt: number; readonly timer: NodeJS.Timeout }
+  | {
+      readonly kind: 'holding';
+      readonly pressedAt: number;
+      ticks: number;
+      readonly tickTimer: NodeJS.Timeout;
+      readonly limitTimer: NodeJS.Timeout;
+    }
+  // the hold ended here, so the release the bridge may still send is not news
+  | { readonly kind: 'ended' };
+
+/** Follows every button of one switch. */
+export class HoldDetector {
+  readonly #emit: (event: HoldEvent) => void;
+  readonly #timing: HoldTiming;
+  // ticks fall at the threshold and every interval after it, while still short of the limit
+  readonly #mostTicks: number;
+  readonly #states = new Map<string, ButtonState>();
+  readonly #lastUpdated = new Map<string, number>();
+
+  /** Starts following, telling `emit` what the buttons do. */
+  constructor(emit: (event: HoldEvent) => void, timing: HoldTiming = DEFAULT_HOLD_TIMING) {
+    this.#emit = emit;
+    this.#timing = timing;
+    this.#mostTicks = Math.ceil((timing.holdLimit - timing.holdThreshold) / timing.tickInterval);
+  }
+
+  /** Takes the reports of one message from the bridge, which may hold several, in any order. */
+  receive(reports: readonly ButtonReport[]): void {
+    for (const report of reports.toSorted((a, b) => a.updated - b.updated)) this.#receive(report);
+  }
+
+  /** Ends every hold, since the event stream dropped and no release can arrive meanwhile. */
+  disconnected(): void {
+    for (const [button, state] of this.#states) this.#end(button, state, 'lost');
+  }
+
+  /** Stops every timer, without telling the listener. */
+  close(): void {
+    for (const state of this.#states.values()) clear(state);
+    this.#states.clear();
+  }
+
+  #receive({ button, event, updated }: ButtonReport) {
+    const last = this.#lastUpdated.get(button);
+    if (last !== undefined && updated <= last) return;
+    this.#lastUpdated.set(button, updated);
+    const state = this.#states.get(button);
+    if (event === 'initial_press') {
+      // a press while the last one is unreleased means its release went missing
+      if (state) this.#end(button, state, 'lost');
+      this.#press(button, updated);
+    } else if (event === 'short_release') {
+      this.#states.delete(button);
+      if (state) clear(state);
+      // a release whose press was missed still means the button was pressed
+      if (!state || state.kind === 'pressed') this.#emit({ type: 'pressed', button });
+      else if (state.kind === 'holding')
+        this.#emit({
+          type: 'released',
+          button,
+          ended: 'released',
+          ticks: state.ticks,
+          ticksUntilRelease: this.#ticksWithin(updated - state.pressedAt),
+        });
+    }
+  }
+
+  #press(button: string, pressedAt: number) {
+    const { holdThreshold, tickInterval, holdLimit } = this.#timing;
+    const timer = setTimeout(() => {
+      const holding = {
+        kind: 'holding' as const,
+        pressedAt,
+        ticks: 1,
+        tickTimer: setInterval(() => {
+          // a tick due at the same moment as the limit is the limit's
+          if (holding.ticks === this.#mostTicks) return;
+          holding.ticks += 1;
+          this.#emit({ type: 'held', button, tick: holding.ticks });
+        }, tickInterval),
+        limitTimer: setTimeout(() => {
+          this.#end(button, holding, 'limit');
+        }, holdLimit - holdThreshold),
+      };
+      this.#states.set(button, holding);
+      this.#emit({ type: 'holdStarted', button });
+      this.#emit({ type: 'held', button, tick: 1 });
+    }, holdThreshold);
+    this.#states.set(button, { kind: 'pressed', pressedAt, timer });
+  }
+
+  #end(button: string, state: ButtonState, ended: HoldEnd) {
+    clear(state);
+    this.#states.set(button, { kind: 'ended' });
+    if (state.kind === 'holding')
+      this.#emit({
+        type: 'released',
+        button,
+        ended,
+        ticks: state.ticks,
+        ticksUntilRelease: state.ticks,
+      });
+  }
+
+  #ticksWithin(heldFor: number) {
+    const { holdThreshold, tickInterval } = this.#timing;
+    if (heldFor < holdThreshold) return 0;
+    return Math.min(Math.floor((heldFor - holdThreshold) / tickInterval) + 1, this.#mostTicks);
+  }
+}
+
+function clear(state: ButtonState) {
+  if (state.kind === 'pressed') clearTimeout(state.timer);
+  if (state.kind === 'holding') {
+    clearInterval(state.tickTimer);
+    clearTimeout(state.limitTimer);
+  }
+}

@@ -1,0 +1,6 @@
+# Homey's compose writes these
+*.json
+!package.json
+!tsconfig*.json
+.homeybuild/
+node_modules/
