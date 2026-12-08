@@ -36,6 +36,14 @@ where it is:
 _Set relative dim-level_ does the same for a lamp on another system. At half a second between
 steps, a hold of the full 6 seconds takes ten steps.
 
+Some values have no relative card, such as a thermostat's target temperature. For those the switch
+has an action of its own, _While button is held, change value by change per step_. Start it from a
+Flow that runs when the button _is being held_, and choose the device's value and how much of its
+range a step changes it, up or down. The value follows each step and stays where it stood when the
+button was let go, by the bridge's own times, even when the release reaches Homey a second late.
+The action reads and sets other apps' devices through Homey's Web API, so the app asks for that
+permission.
+
 ## Setting up
 
 1. In the Philips Hue app, choose to configure the switch in another app, or set the buttons you
