@@ -5,8 +5,9 @@ pinned to a commit where the survey recorded one. Nothing here was tested agains
 of the survey; what Button Hold for Hue recorded on a real bridge is in [protocol.md](protocol.md).
 Entries marked _(forum)_ rest on community forum posts.
 
-Works with Hue switches were sold as Friends of Hue. They are EnOcean switches built on the
-PTM 215Z module, and the bridge lists them with the model id `FOHSWITCH`
+Works with Hue switches were sold as Friends of Hue. Many are battery-free EnOcean switches built
+on the PTM 215Z module, others Zigbee Green Power switches on a coin cell (see
+[protocol.md](protocol.md)), and the bridge lists them with the model id `FOHSWITCH`
 ([forum, 2023](https://community.home-assistant.io/t/philips-hue-friends-of-hue-switch-4-buttons-for-hue-integration/499450)
 _(forum)_).
 
@@ -197,7 +198,8 @@ What EnOcean's PTM 215ZE manual says about commissioning is in [protocol.md](pro
   time ([protocol.md](protocol.md)).
 - End a hold that has no release. aiohue stops after about 10 s, since no `short_release` arrives
   after a hold of about 8 to 10 s. On the switch measured for this app, a 12 s hold reported no
-  release, and the PTM 215Z starts commissioning at 7 s, so Button Hold for Hue ends a hold at 6 s
+  release, and the PTM 215Z in the battery-free switches starts commissioning at 7 s, so Button
+  Hold for Hue ends a hold at 6 s
   ([protocol.md](protocol.md)).
 - Step at an interval that suits a ramp: aiohue uses 0.5 s, homey-friends-of-hue-dimmer 160 ms,
   and Hue's own switches report `repeat_interval` 800 ms.

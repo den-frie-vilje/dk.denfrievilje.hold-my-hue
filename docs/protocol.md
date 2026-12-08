@@ -48,9 +48,13 @@ arrived late would start a hold nobody is holding.
 
 ## Works with Hue switches
 
-These are the switches sold as Friends of Hue, with an EnOcean PTM 215Z module inside. The bridge
-lists each as a device with `model_id` `FOHSWITCH` and `product_name` "Works with Hue Switch", and
-one `button` resource per button.
+These are the switches sold as Friends of Hue. Many are battery-free, with an EnOcean PTM 215Z
+module inside; others are Zigbee Green Power switches on a coin cell. The switch measured here is
+Smartkontakten.dk's "ZigBee batteritryk til FUGA", a four-button switch on a CR2430 cell that the
+Hue app adds as a Friends of Hue switch
+([datasheet v3.3](https://www.smartkontakten.dk/files/zigbee-batteritryk-datablad.pdf)). The
+bridge lists each such switch as a device with `model_id` `FOHSWITCH` and `product_name` "Works
+with Hue Switch", and one `button` resource per button.
 
 - **Buttons.** On the four-button switch tested, `metadata.control_id` is 1 for top left, 2 for
   bottom left, 3 for top right and 4 for bottom right.
@@ -75,8 +79,9 @@ second when anything else was sent just before it.
 
 ### Holding a button for 7 seconds or more
 
-The PTM 215Z treats a button held for 7 s or more as the start of commissioning (pairing), not as a
-press, which is why the 12-second hold's release never arrived.
+On the switch measured, the release of a 12-second hold never arrived. Its datasheet says nothing
+about long holds. The battery-free switches' PTM 215Z module treats a button held for 7 s or more
+as the start of commissioning (pairing), not as a press, which would explain the same loss there.
 
 - **What was seen.** After the 12-second hold, a double tap and two taps on different buttons were
   not reported. A tap on the top right a little later was, and the switch worked normally from then
@@ -85,8 +90,8 @@ press, which is why the 12-second hold's release never arrived.
 - **What EnOcean documents for the related PTM 215ZE** (user manual v1.7, sections 5.1 to 5.6): in
   commissioning mode, short presses of the button that started it change the radio channel, and
   pressing any other button stores the channel and returns the module to normal use. Briefly
-  pressing two different buttons one after the other always returns it to normal use. Whether the
-  PTM 215Z behaves the same way was not tested.
+  pressing two different buttons one after the other always returns it to normal use. Neither the
+  PTM 215Z nor the switch measured here was tested against this.
 - **What Zigbee2MQTT documents for the PTM 215Z:** holding a button for 7 s or more selects a radio
   channel per button, and pressing the bottom-left and top-right buttons together confirms it
   ([Zigbee2MQTT, PTM 215Z](https://www.zigbee2mqtt.io/devices/PTM_215Z.html)).
