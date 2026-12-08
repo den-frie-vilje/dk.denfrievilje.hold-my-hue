@@ -1,11 +1,12 @@
 # Button Hold for Hue
 
-A Homey app that lets a Works with Hue wall switch turn anything up and down, the way it dims your
+A Homey app that lets a Friends of Hue wall switch turn anything up and down, the way it dims your
 lights. Hold a button and the music gets louder while you hold it; hold the one below and it gets
 quieter. A short press still does what a press does, such as starting or pausing the music.
 
-It works with the switches once sold as Friends of Hue, through the Hue Bridge they are paired to,
-on your own network, and alongside the Philips Hue app.
+It works with the switches the Hue app adds as a Friends of Hue switch, which Philips also lists as
+Works with Hue, through the Hue Bridge they are paired to, on your own network, and alongside the
+Philips Hue app.
 
 ## What a switch gets
 
@@ -48,7 +49,7 @@ permission.
 
 1. In the Philips Hue app, choose to configure the switch in another app, or set the buttons you
    use here to do nothing, so the bridge doesn't also act on them.
-2. In Homey, add a device, choose Button Hold for Hue and then Works with Hue switch.
+2. In Homey, add a device, choose Button Hold for Hue and then Friends of Hue switch.
 3. Press the link button on the Hue Bridge when Homey asks. Homey finds the bridge on the network
    and asks it once a second until the button is pressed; it does this once per bridge.
 4. Choose the switches to add.

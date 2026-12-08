@@ -8,11 +8,19 @@ clause (xi), let a compatible app include "Hue" only "in combination with other 
 words", without making a unitary mark of it. "Button Hold for Hue" says what the app adds and names
 Hue as what it works with. The same clause rules out Hue branding in the app's icon and images.
 
+## The switches are called Friends of Hue switches (2026-12-08)
+
+The Hue app adds these switches as a "Friends of Hue switch", Philips' own pages say so, and the
+boxes carry the Friends of Hue logo, so that is the name the driver and the texts use. The bridge's
+API calls the same device a "Works with Hue Switch", and Philips' site files it under "Works with
+Hue"; that name appears in the prose as well, so either search finds the app. Using the mark to say
+what the app works with is not using it as the app's name, which stays Button Hold for Hue.
+
 ## It is published in the Homey App Store (2026-12-08)
 
 Homey's guideline 2.1.3 asks for support for a brand to go into that brand's existing app. The
 Philips Hue app by Athom has no public source to contribute to, and its users report that it adds
-Works with Hue switches as Hue Taps, with a press card only. The submission says so.
+Friends of Hue switches as Hue Taps, with a press card only. The submission says so.
 
 ## It talks to the bridge directly, not through Hue's Matter bridge (2026-12-08)
 

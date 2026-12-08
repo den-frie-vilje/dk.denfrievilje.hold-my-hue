@@ -29,7 +29,7 @@ interface PairingBridge {
 // the bridge allows at most 40 characters (openHAB, CreateUserRequest.java)
 const DEVICE_TYPE = 'button-hold-for-hue#homey';
 
-/** Works with Hue switches: pairing them through their bridge, and the Flow cards they share. */
+/** Friends of Hue switches: pairing them through their bridge, and the Flow cards they share. */
 export default class SwitchDriver extends Homey.Driver {
   /**
    * Lets each trigger run only the Flows set for the button that was used, and lets the action
@@ -98,7 +98,7 @@ export default class SwitchDriver extends Homey.Driver {
     }));
   }
 
-  // the Works with Hue switches on every bridge with a key, each with its buttons; a bridge that
+  // the Friends of Hue switches on every bridge with a key, each with its buttons; a bridge that
   // can't be reached leaves out its switches, unless no bridge could be
   async #switches() {
     const found = await Promise.allSettled(

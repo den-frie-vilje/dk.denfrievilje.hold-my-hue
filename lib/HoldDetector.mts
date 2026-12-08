@@ -1,5 +1,5 @@
 // Turns a switch's presses and releases, as the bridge reports them, into taps, holds and the steps
-// of a hold. Works with Hue switches report only `initial_press` and `short_release`, and the bridge
+// of a hold. Friends of Hue switches report only `initial_press` and `short_release`, and the bridge
 // sends at most one message a second (docs/protocol.md), so a hold is a press whose release has not
 // arrived after more than that second. aiohue detects holds the same way, on its own clock
 // (docs/prior-work.md).

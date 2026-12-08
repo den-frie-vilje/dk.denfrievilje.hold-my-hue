@@ -31,7 +31,7 @@ export interface RampTargetChoice {
   readonly capabilityId: string;
 }
 
-/** One Works with Hue switch: its buttons' presses and holds, as Flow triggers. */
+/** One Friends of Hue switch: its buttons' presses and holds, as Flow triggers. */
 export default class SwitchDevice extends Homey.Device {
   #detector!: HoldDetector;
   #stopListening: (() => void) | undefined;

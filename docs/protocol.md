@@ -46,9 +46,10 @@ app uses only differences between two of these times, since its clock and the br
 same. The app does not ask for missed events after a reconnect (no `last-event-id`): a press that
 arrived late would start a hold nobody is holding.
 
-## Works with Hue switches
+## Friends of Hue switches
 
-These are the switches sold as Friends of Hue. Many are battery-free, with an EnOcean PTM 215Z
+These are the switches the Hue app adds as a "Friends of Hue switch"; Philips also lists them as
+Works with Hue switches. Many are battery-free, with an EnOcean PTM 215Z
 module inside; others are Zigbee Green Power switches on a coin cell. The switch measured here is
 Smartkontakten.dk's "ZigBee batteritryk til FUGA", a four-button switch on a CR2430 cell that the
 Hue app adds as a Friends of Hue switch

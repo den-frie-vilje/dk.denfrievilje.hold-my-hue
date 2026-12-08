@@ -1,4 +1,4 @@
-// The detector against press sequences recorded from a Works with Hue switch on a Bridge Pro
+// The detector against press sequences recorded from a Friends of Hue switch on a Bridge Pro
 // (docs/protocol.md): each message is when it arrived and the bridge's own times of its reports,
 // both counted from the first press.
 
