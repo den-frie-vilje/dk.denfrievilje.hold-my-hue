@@ -31,7 +31,7 @@ async function pair(host: string) {
     try {
       const applicationKey = await createApplicationKey(
         { host, bridgeId },
-        'button-hold-for-hue#tools',
+        'hold-my-hue#tools',
       );
       await writeFile(STATE, JSON.stringify({ host, bridgeId, applicationKey }, null, 2) + '\n');
       console.log('Paired; the key is in .bridge.json.');

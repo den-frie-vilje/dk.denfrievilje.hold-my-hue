@@ -1,3 +1,3 @@
-Med Button Hold for Hue kan en Friends of Hue-vægkontakt skrue op og ned for alt, ligesom den dæmper lyset. Hold den øverste knap nede, og musikken bliver højere, mens du holder; hold knappen under, og den bliver lavere. Et kort tryk starter eller pauser stadig musikken, og en lampe på et andet system dæmpes lige så let.
+Med Hold my Hue kan en Friends of Hue-vægkontakt skrue op og ned for alt, ligesom den dæmper lyset. Hold den øverste knap nede, og musikken bliver højere, mens du holder; hold knappen under, og den bliver lavere. Et kort tryk starter eller pauser stadig musikken, og en lampe på et andet system dæmpes lige så let.
 
 Appen virker med de kontakter, som Hue-appen tilføjer som Friends of Hue-kontakt, også kendt som Works with Hue, gennem din Hue Bridge på dit eget netværk og side om side med Philips Hue-appen. Slip inden 7 sekunder, for kontakten holder op med at melde et længere tryk. Appen er uafhængig og hverken lavet eller godkendt af Signify.

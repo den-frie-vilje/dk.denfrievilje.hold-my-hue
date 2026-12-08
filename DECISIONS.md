@@ -1,12 +1,15 @@
 # Decisions
 
-## The name is Button Hold for Hue (2026-12-08)
+## The name is Hold my Hue (2026-12-08)
 
-The app was first to be called "Friends of Hue", after the programme its switches were sold under.
-That name is Signify's registered mark (US registration 5357080), and Signify's Hue developer terms,
-clause (xi), let a compatible app include "Hue" only "in combination with other purely descriptive
-words", without making a unitary mark of it. "Button Hold for Hue" says what the app adds and names
-Hue as what it works with. The same clause rules out Hue branding in the app's icon and images.
+The app was first to be called "Friends of Hue", after the programme its switches are sold under.
+That name is Signify's registered mark (US registration 5357080). It was then Button Hold for Hue,
+which keeps to Signify's Hue developer terms, clause (xi): a compatible app may include "Hue" in its
+name only "in combination with other purely descriptive words", without making a unitary mark of
+it. Hold my Hue, after "hold my beer", says what the app is for with a smile, and it is not purely
+descriptive, so the clause lets Signify object to it. The name was chosen knowing that; should
+Signify object, the app goes back to Button Hold for Hue. The same clause rules out Hue branding
+in the app's icon and images.
 
 ## The switches are called Friends of Hue switches (2026-12-08)
 
@@ -14,7 +17,7 @@ The Hue app adds these switches as a "Friends of Hue switch", Philips' own pages
 boxes carry the Friends of Hue logo, so that is the name the driver and the texts use. The bridge's
 API calls the same device a "Works with Hue Switch", and Philips' site files it under "Works with
 Hue"; that name appears in the prose as well, so either search finds the app. Using the mark to say
-what the app works with is not using it as the app's name, which stays Button Hold for Hue.
+what the app works with is not using it as the app's name, which stays Hold my Hue.
 
 ## It is published in the Homey App Store (2026-12-08)
 

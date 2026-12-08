@@ -23,7 +23,7 @@ interface Stream {
 }
 
 /** The Homey app: the bridges it has keys for, with one event stream each that their switches share. */
-export default class ButtonHoldApp extends Homey.App {
+export default class HoldMyHueApp extends Homey.App {
   readonly #streams = new Map<string, Stream>();
   #devicesApi: Promise<DevicesApi> | undefined;
 

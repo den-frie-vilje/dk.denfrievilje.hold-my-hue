@@ -1,6 +1,6 @@
 import Homey from 'homey';
 
-import type ButtonHoldApp from '../../app.mts';
+import type HoldMyHueApp from '../../app.mts';
 import { rampChoices } from '../../lib/homeyDevices.mts';
 import type { RampChoice } from '../../lib/homeyDevices.mts';
 import {
@@ -27,7 +27,7 @@ interface PairingBridge {
 }
 
 // the bridge allows at most 40 characters (openHAB, CreateUserRequest.java)
-const DEVICE_TYPE = 'button-hold-for-hue#homey';
+const DEVICE_TYPE = 'hold-my-hue#homey';
 
 /** Friends of Hue switches: pairing them through their bridge, and the Flow cards they share. */
 export default class SwitchDriver extends Homey.Driver {
@@ -86,7 +86,7 @@ export default class SwitchDriver extends Homey.Driver {
 
   get #app() {
     return this.homey.app as Homey.App &
-      Pick<ButtonHoldApp, 'bridges' | 'applicationKey' | 'saveApplicationKey' | 'devicesApi'>;
+      Pick<HoldMyHueApp, 'bridges' | 'applicationKey' | 'saveApplicationKey' | 'devicesApi'>;
   }
 
   #bridges(): PairingBridge[] {

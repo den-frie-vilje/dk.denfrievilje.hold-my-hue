@@ -2,7 +2,7 @@
 
 Surveyed on 2026-12-08 from the projects' own repositories and documentation; GitHub links are
 pinned to a commit where the survey recorded one. Nothing here was tested against a bridge as part
-of the survey; what Button Hold for Hue recorded on a real bridge is in [protocol.md](protocol.md).
+of the survey; what Hold my Hue recorded on a real bridge is in [protocol.md](protocol.md).
 Entries marked _(forum)_ rest on community forum posts.
 
 Friends of Hue switches, which Philips also lists as Friends of Hue switches, come in two
@@ -215,7 +215,7 @@ What EnOcean's PTM 215ZE manual says about commissioning is in [protocol.md](pro
   rate limit and from the forum report of missing `initial_press` events, not documented
   behaviour.
 - Back off on reconnect, as aiohue and node-red-contrib-huemagic do, and expect no heartbeat from
-  the bridge. Both also resend `Last-Event-ID`; Button Hold for Hue does not, since a press
+  the bridge. Both also resend `Last-Event-ID`; Hold my Hue does not, since a press
   replayed late would start a hold nobody is holding.
 - Validate the bridge certificate against Signify's root CAs and the bridge id, as hb-hue-tools
   does. openHAB pins the CA but falls back to trusting any certificate, and the other clients turn

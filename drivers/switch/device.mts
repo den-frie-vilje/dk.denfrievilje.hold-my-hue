@@ -1,6 +1,6 @@
 import Homey from 'homey';
 
-import type ButtonHoldApp from '../../app.mts';
+import type HoldMyHueApp from '../../app.mts';
 import { DEFAULT_HOLD_TIMING, HoldDetector } from '../../lib/HoldDetector.mts';
 import type { HoldEvent } from '../../lib/HoldDetector.mts';
 import { rampValue } from '../../lib/ramp.mts';
@@ -46,7 +46,7 @@ export default class SwitchDevice extends Homey.Device {
     this.#detector = this.#newDetector(this.getSetting('step_interval') as number);
     const { bridgeId, buttons } = this.getStore() as SwitchStore;
     await this.setUnavailable(this.homey.__('device.connecting'));
-    const app = this.homey.app as Homey.App & Pick<ButtonHoldApp, 'listen'>;
+    const app = this.homey.app as Homey.App & Pick<HoldMyHueApp, 'listen'>;
     this.#stopListening = app.listen(bridgeId, {
       connected: () => {
         this.setAvailable().catch(this.logError);
@@ -72,7 +72,7 @@ export default class SwitchDevice extends Homey.Device {
    */
   async bindToHold(button: string, choice: RampTargetChoice, change: number): Promise<void> {
     if (this.#detector.stepsOf(button) === undefined) return;
-    const app = this.homey.app as Homey.App & Pick<ButtonHoldApp, 'devicesApi'>;
+    const app = this.homey.app as Homey.App & Pick<HoldMyHueApp, 'devicesApi'>;
     const devices = await app.devicesApi();
     const { deviceId, capabilityId } = choice;
     const capability = (await devices.getDevice({ id: deviceId })).capabilitiesObj?.[capabilityId];
