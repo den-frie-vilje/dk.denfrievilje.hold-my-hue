@@ -4,16 +4,21 @@
     "intro": "Premi il pulsante centrale rotondo sull'Hue Bridge a cui sono associati i tuoi interruttori. Homey interroga ogni Bridge qui sotto una volta al secondo finché non risponde.",
     "linked": "Connesso",
     "press": "Premi il suo pulsante centrale",
-    "none": "Ricerca degli Hue Bridge nella rete…"
+    "none": "Ricerca degli Hue Bridge nella rete…",
+    "failed": "Impossibile connettersi: __message__"
   },
   "buttons": {
     "next": "Avanti"
   },
   "device": {
     "connecting": "Connessione all'Hue Bridge…",
-    "unreachable": "L'Hue Bridge non è raggiungibile."
+    "unreachable": "L'Hue Bridge non è raggiungibile.",
+    "refused": "L'Hue Bridge non accetta più Homey. Aggiungi un interruttore Friends of Hue e premi il pulsante centrale del Bridge quando richiesto; dopodiché questo interruttore funzionerà di nuovo."
   },
   "ramp": {
     "not_a_range": "Questo valore non può essere alzato e abbassato: non ha un intervallo."
+  },
+  "pair": {
+    "refused": "L'Hue Bridge non accetta più Homey. Torna indietro e premi di nuovo il suo pulsante centrale."
   }
 }

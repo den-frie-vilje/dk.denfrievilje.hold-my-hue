@@ -4,16 +4,21 @@
     "intro": "스위치가 페어링된 Hue Bridge의 둥근 중앙 버튼을 누르세요. Homey가 아래의 각 Bridge에 응답할 때까지 1초에 한 번씩 요청해요.",
     "linked": "연결됨",
     "press": "중앙 버튼을 누르세요",
-    "none": "네트워크에서 Hue Bridge를 찾는 중…"
+    "none": "네트워크에서 Hue Bridge를 찾는 중…",
+    "failed": "연결할 수 없어요: __message__"
   },
   "buttons": {
     "next": "다음"
   },
   "device": {
     "connecting": "Hue Bridge에 연결하는 중…",
-    "unreachable": "Hue Bridge에 연결할 수 없어요."
+    "unreachable": "Hue Bridge에 연결할 수 없어요.",
+    "refused": "Hue Bridge가 더 이상 Homey를 허용하지 않아요. Friends of Hue 스위치를 추가하고, 요청이 표시되면 Bridge의 중앙 버튼을 누르세요. 그러면 이 스위치가 다시 작동해요."
   },
   "ramp": {
     "not_a_range": "이 값은 범위가 없어서 올리고 내릴 수 없어요."
+  },
+  "pair": {
+    "refused": "Hue Bridge가 더 이상 Homey를 허용하지 않아요. 뒤로 돌아가서 중앙 버튼을 다시 누르세요."
   }
 }

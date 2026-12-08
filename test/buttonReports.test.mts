@@ -38,6 +38,11 @@ describe('buttonReportsIn', () => {
     ]);
   });
 
+  it('passes over null and malformed entries', () => {
+    const odd = [null, { type: 'update', data: [null, 7, { type: 'button', id: 'x' }] }];
+    assert.deepEqual(buttonReportsIn(odd as unknown as EventContainer[]), []);
+  });
+
   it('passes over containers without data', () => {
     assert.deepEqual(buttonReportsIn([{ type: 'update' }] as unknown as EventContainer[]), []);
   });

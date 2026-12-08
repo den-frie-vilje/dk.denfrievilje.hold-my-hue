@@ -4,16 +4,21 @@
     "intro": "Naciśnij okrągły środkowy przycisk na Hue Bridge, z którym sparowane są przełączniki. Homey odpytuje każdy Bridge poniżej raz na sekundę, aż odpowie.",
     "linked": "Połączono",
     "press": "Naciśnij jego środkowy przycisk",
-    "none": "Wyszukiwanie urządzeń Hue Bridge w sieci…"
+    "none": "Wyszukiwanie urządzeń Hue Bridge w sieci…",
+    "failed": "Nie można nawiązać połączenia: __message__"
   },
   "buttons": {
     "next": "Dalej"
   },
   "device": {
     "connecting": "Łączenie z Hue Bridge…",
-    "unreachable": "Nie można połączyć się z Hue Bridge."
+    "unreachable": "Nie można połączyć się z Hue Bridge.",
+    "refused": "Hue Bridge nie akceptuje już Homey. Dodaj przełącznik Friends of Hue i naciśnij środkowy przycisk Bridge’a, gdy pojawi się prośba; wtedy ten przełącznik znów zacznie działać."
   },
   "ramp": {
     "not_a_range": "Tej wartości nie można zwiększać ani zmniejszać: nie ma zakresu."
+  },
+  "pair": {
+    "refused": "Hue Bridge nie akceptuje już Homey. Wróć i ponownie naciśnij jego środkowy przycisk."
   }
 }

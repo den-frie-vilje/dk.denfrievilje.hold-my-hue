@@ -1,7 +1,7 @@
 import Homey from 'homey';
 import { HomeyAPI } from 'homey-api';
 
-import { buttonReportsIn, listenToEvents } from './lib/HueBridge.mts';
+import { buttonReportsIn, isKeyRefused, listenToEvents } from './lib/HueBridge.mts';
 import type { BridgeAddress } from './lib/HueBridge.mts';
 import type { ButtonReport } from './lib/HoldDetector.mts';
 import type { DevicesApi } from './lib/homeyDevices.mts';
@@ -10,16 +10,21 @@ import type { DevicesApi } from './lib/homeyDevices.mts';
 export interface BridgeListener {
   /** The event stream is open. */
   connected(): void;
-  /** The event stream closed; presses and releases are missed until it opens again. */
-  disconnected(): void;
+  /**
+   * The event stream closed; presses and releases are missed until it opens again. `refused`
+   * says the bridge no longer accepts the app's key, so its link button must be pressed again.
+   */
+  disconnected(refused: boolean): void;
   /** The button reports of one message, for every switch on the bridge. */
   reports(reports: ButtonReport[]): void;
 }
 
 interface Stream {
   readonly listeners: Set<BridgeListener>;
-  host?: string;
-  connection?: { close(): void };
+  host: string | undefined;
+  connection: { close(): void } | undefined;
+  // whether the stream is open now, so a switch that starts listening later is told so
+  connected: boolean;
 }
 
 /** The Homey app: the bridges it has keys for, with one event stream each that their switches share. */
@@ -63,6 +68,11 @@ export default class HoldMyHueApp extends Homey.App {
     return (this.homey.settings.get(`applicationKey.${bridgeId}`) as string | null) ?? undefined;
   }
 
+  /** Forgets a key the bridge refused, so pairing asks for its link button again. */
+  forgetApplicationKey(bridgeId: string): void {
+    this.homey.settings.unset(`applicationKey.${bridgeId.toLowerCase()}`);
+  }
+
   /** Keeps the key a bridge gave, and opens its stream if a switch is waiting for it. */
   saveApplicationKey(bridgeId: string, applicationKey: string): void {
     this.homey.settings.set(`applicationKey.${bridgeId}`, applicationKey);
@@ -85,18 +95,19 @@ export default class HoldMyHueApp extends Homey.App {
 
   /** Lets a switch hear its bridge until the function returned is called. */
   listen(bridgeId: string, listener: BridgeListener): () => void {
-    let stream = this.#streams.get(bridgeId);
+    const id = bridgeId.toLowerCase();
+    let stream = this.#streams.get(id);
     if (!stream) {
-      stream = { listeners: new Set() };
-      this.#streams.set(bridgeId, stream);
+      stream = { listeners: new Set(), connected: false, host: undefined, connection: undefined };
+      this.#streams.set(id, stream);
     }
     stream.listeners.add(listener);
-    this.#open(bridgeId);
+    if (stream.connected) listener.connected();
+    this.#open(id);
     return () => {
-      stream.listeners.delete(listener);
-      if (stream.listeners.size > 0) return;
+      if (!stream.listeners.delete(listener) || stream.listeners.size > 0) return;
       stream.connection?.close();
-      this.#streams.delete(bridgeId);
+      if (this.#streams.get(id) === stream) this.#streams.delete(id);
     };
   }
 
@@ -107,20 +118,44 @@ export default class HoldMyHueApp extends Homey.App {
     const address = this.bridges().find((bridge) => bridge.bridgeId === id);
     const applicationKey = this.applicationKey(id);
     if (!stream || !address || !applicationKey || stream.host === address.host) return;
+    // closing tells the stream's own listener nothing, so the switches hear it here: a press under
+    // way can't be released on the old connection
+    if (stream.connection) this.#disconnected(stream, false);
     stream.connection?.close();
     stream.host = address.host;
     stream.connection = listenToEvents(address, applicationKey, {
       connected: () => {
+        stream.connected = true;
         for (const listener of stream.listeners) listener.connected();
       },
       disconnected: (error) => {
-        this.log(`Bridge ${id}: ${error.message}`);
-        for (const listener of stream.listeners) listener.disconnected();
+        const refused = isKeyRefused(error);
+        // a stream retrying tells only once that it is down
+        if (stream.connected || refused) this.log(`Bridge ${id}: ${error.message}`);
+        if (refused) {
+          this.forgetApplicationKey(id);
+          stream.connection?.close();
+          stream.connection = undefined;
+          stream.host = undefined;
+        }
+        this.#disconnected(stream, refused);
       },
       events: (containers) => {
-        const reports = buttonReportsIn(containers);
+        let reports: ButtonReport[];
+        try {
+          reports = buttonReportsIn(containers);
+        } catch (error) {
+          this.error(error);
+          return;
+        }
         if (reports.length > 0) for (const listener of stream.listeners) listener.reports(reports);
       },
     });
+  }
+
+  #disconnected(stream: Stream, refused: boolean) {
+    if (!stream.connected && !refused) return;
+    stream.connected = false;
+    for (const listener of stream.listeners) listener.disconnected(refused);
   }
 }

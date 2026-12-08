@@ -43,17 +43,26 @@ export default class SwitchDevice extends Homey.Device {
 
   /** Starts hearing the switch's buttons through its bridge. */
   override async onInit(): Promise<void> {
-    this.#detector = this.#newDetector(this.getSetting('step_interval') as number);
+    this.#detector = this.#newDetector();
+    // shortcut: the bridge and the button ids are fixed at pairing; a switch removed and added
+    // again on the bridge may get new ids and then needs adding again in Homey; read them again
+    // under Repair if that turns out to happen
     const { bridgeId, buttons } = this.getStore() as SwitchStore;
-    await this.setUnavailable(this.homey.__('device.connecting'));
+    // listening starts before anything is awaited, so a removal meanwhile can stop it; each
+    // change of availability waits for the one before it
+    let availability = this.setUnavailable(this.homey.__('device.connecting')).catch(this.logError);
+    const show = (change: () => Promise<void>) => {
+      availability = availability.then(change).catch(this.logError);
+    };
     const app = this.homey.app as Homey.App & Pick<HoldMyHueApp, 'listen'>;
     this.#stopListening = app.listen(bridgeId, {
       connected: () => {
-        this.setAvailable().catch(this.logError);
+        show(() => this.setAvailable());
       },
-      disconnected: () => {
+      disconnected: (refused) => {
         this.#detector.disconnected();
-        this.setUnavailable(this.homey.__('device.unreachable')).catch(this.logError);
+        const message = this.homey.__(refused ? 'device.refused' : 'device.unreachable');
+        show(() => this.setUnavailable(message));
       },
       reports: (reports) => {
         const own = reports.flatMap((report) => {
@@ -106,14 +115,13 @@ export default class SwitchDevice extends Homey.Device {
     ramp(steps);
   }
 
-  /** Takes a new time between steps, from the next press on. */
+  /** Takes a new time between steps, from the next press on; a hold under way keeps its own. */
   override async onSettings({
     newSettings,
   }: {
     newSettings: Record<string, unknown>;
   }): Promise<void> {
-    this.#detector.close();
-    this.#detector = this.#newDetector(newSettings['step_interval'] as number);
+    this.#detector.retime(timing(newSettings['step_interval']));
   }
 
   /** Stops hearing the switch. */
@@ -129,7 +137,7 @@ export default class SwitchDevice extends Homey.Device {
     await this.onUninit();
   }
 
-  #newDetector(stepInterval: number) {
+  #newDetector() {
     return new HoldDetector(
       (event) => {
         if (event.type === 'held') this.#ramps.get(event.button)?.(event.step);
@@ -144,7 +152,19 @@ export default class SwitchDevice extends Homey.Device {
           })
           .catch(this.logError);
       },
-      { ...DEFAULT_HOLD_TIMING, stepInterval: stepInterval * 1000 },
+      timing(this.getSetting('step_interval')),
     );
   }
+}
+
+/**
+ * The hold's times with the switch's step interval, in seconds, kept within the setting's range;
+ * anything else, such as a value set through the Web API, falls back to the default.
+ */
+function timing(stepInterval: unknown) {
+  const seconds =
+    typeof stepInterval === 'number' && Number.isFinite(stepInterval)
+      ? Math.min(2, Math.max(0.2, stepInterval))
+      : DEFAULT_HOLD_TIMING.stepInterval / 1000;
+  return { ...DEFAULT_HOLD_TIMING, stepInterval: seconds * 1000 };
 }

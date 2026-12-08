@@ -4,16 +4,21 @@
     "intro": "Druk op de ronde middelste knop van de Hue Bridge waarmee je schakelaars zijn gekoppeld. Homey vraagt het elke Bridge hieronder één keer per seconde, totdat die antwoordt.",
     "linked": "Verbonden",
     "press": "Druk op de middelste knop",
-    "none": "Er wordt gezocht naar Hue Bridges op het netwerk…"
+    "none": "Er wordt gezocht naar Hue Bridges op het netwerk…",
+    "failed": "Kan geen verbinding maken: __message__"
   },
   "buttons": {
     "next": "Volgende"
   },
   "device": {
     "connecting": "Verbinden met de Hue Bridge…",
-    "unreachable": "De Hue Bridge is niet bereikbaar."
+    "unreachable": "De Hue Bridge is niet bereikbaar.",
+    "refused": "De Hue Bridge accepteert Homey niet meer. Voeg een Friends of Hue schakelaar toe en druk op de middelste knop van de Bridge als daarom wordt gevraagd; daarna werkt deze schakelaar weer."
   },
   "ramp": {
     "not_a_range": "Deze waarde kan niet hoger en lager worden gezet: ze heeft geen bereik."
+  },
+  "pair": {
+    "refused": "De Hue Bridge accepteert Homey niet meer. Ga terug en druk nog een keer op de middelste knop van de Bridge."
   }
 }

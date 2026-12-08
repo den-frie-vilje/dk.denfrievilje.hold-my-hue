@@ -4,16 +4,21 @@
     "intro": "Appuyez sur le bouton central rond du Hue Bridge auquel vos interrupteurs sont associés. Homey interroge chaque pont ci-dessous une fois par seconde jusqu'à ce qu'il réponde.",
     "linked": "Connecté",
     "press": "Appuyez sur son bouton central",
-    "none": "Recherche des ponts Hue sur le réseau…"
+    "none": "Recherche des ponts Hue sur le réseau…",
+    "failed": "Connexion impossible : __message__"
   },
   "buttons": {
     "next": "Suivant"
   },
   "device": {
     "connecting": "Connexion au Hue Bridge…",
-    "unreachable": "Le Hue Bridge est injoignable."
+    "unreachable": "Le Hue Bridge est injoignable.",
+    "refused": "Le Hue Bridge n'accepte plus Homey. Ajoutez un interrupteur Friends of Hue et appuyez sur le bouton central du pont lorsque cela vous est demandé ; cet interrupteur fonctionnera alors de nouveau."
   },
   "ramp": {
     "not_a_range": "Cette valeur ne peut être ni montée ni baissée : elle n'a pas de plage."
+  },
+  "pair": {
+    "refused": "Le Hue Bridge n'accepte plus Homey. Revenez en arrière et appuyez de nouveau sur son bouton central."
   }
 }

@@ -6,6 +6,7 @@ import type { RampChoice } from '../../lib/homeyDevices.mts';
 import {
   createApplicationKey,
   getResources,
+  isKeyRefused,
   LinkButtonNotPressedError,
 } from '../../lib/HueBridge.mts';
 import type { Resource } from '../../lib/HueBridge.mts';
@@ -21,9 +22,10 @@ export interface SwitchStore {
 
 /** A bridge as the pairing view shows it. */
 interface PairingBridge {
-  readonly id: string;
   readonly name: string;
   readonly linked: boolean;
+  /** Why asking the bridge for a key last failed, other than its link button not being pressed. */
+  readonly problem?: string;
 }
 
 // the bridge allows at most 40 characters (openHAB, CreateUserRequest.java)
@@ -64,7 +66,9 @@ export default class SwitchDriver extends Homey.Driver {
    * the switches on the bridges it has keys for.
    */
   override async onPair(session: Homey.Driver.PairSession): Promise<void> {
-    session.setHandler('bridges', async () => this.#bridges());
+    // what went wrong with each bridge, so the view can say it rather than wait in silence
+    const problems = new Map<string, string>();
+    session.setHandler('bridges', async () => this.#bridges(problems));
     session.setHandler('link', async () => {
       await Promise.all(
         this.#app.bridges().map(async (bridge) => {
@@ -74,28 +78,37 @@ export default class SwitchDriver extends Homey.Driver {
               bridge.bridgeId,
               await createApplicationKey(bridge, DEVICE_TYPE),
             );
+            problems.delete(bridge.bridgeId);
           } catch (error) {
-            if (!(error instanceof LinkButtonNotPressedError)) this.error(error);
+            if (error instanceof LinkButtonNotPressedError) problems.delete(bridge.bridgeId);
+            else problems.set(bridge.bridgeId, (error as Error).message);
           }
         }),
       );
-      return this.#bridges();
+      return this.#bridges(problems);
     });
     session.setHandler('list_devices', async () => this.#switches());
   }
 
   get #app() {
     return this.homey.app as Homey.App &
-      Pick<HoldMyHueApp, 'bridges' | 'applicationKey' | 'saveApplicationKey' | 'devicesApi'>;
+      Pick<
+        HoldMyHueApp,
+        'bridges' | 'applicationKey' | 'saveApplicationKey' | 'forgetApplicationKey' | 'devicesApi'
+      >;
   }
 
-  #bridges(): PairingBridge[] {
+  #bridges(problems: ReadonlyMap<string, string>): PairingBridge[] {
     const results = this.homey.discovery.getStrategy('hue').getDiscoveryResults();
-    return Object.values(results).map((result) => ({
-      id: result.id,
-      name: ('name' in result ? result.name : undefined) ?? result.id,
-      linked: this.#app.applicationKey(result.id.toLowerCase()) !== undefined,
-    }));
+    return Object.values(results).map((result) => {
+      const id = result.id.toLowerCase();
+      const problem = problems.get(id);
+      return {
+        name: ('name' in result ? result.name : undefined) ?? result.id,
+        linked: this.#app.applicationKey(id) !== undefined,
+        ...(problem === undefined ? {} : { problem }),
+      };
+    });
   }
 
   // the Friends of Hue switches on every bridge with a key, each with its buttons; a bridge that
@@ -108,7 +121,12 @@ export default class SwitchDriver extends Homey.Driver {
         const [devices, buttons] = await Promise.all([
           getResources(bridge, applicationKey, 'device'),
           getResources(bridge, applicationKey, 'button'),
-        ]);
+        ]).catch((error: unknown) => {
+          // a bridge that no longer knows the key: forget it, so pairing asks for the link button
+          if (!isKeyRefused(error)) throw error;
+          this.#app.forgetApplicationKey(bridge.bridgeId);
+          throw new Error(this.homey.__('pair.refused'));
+        });
         return devices
           .filter((device) => field(device, 'product_data', 'model_id') === 'FOHSWITCH')
           .map((device) => {

@@ -4,16 +4,21 @@
     "intro": "Tryck på den runda mittknappen på den Hue Bridge som dina brytare är parkopplade med. Homey frågar varje Hue Bridge nedan en gång i sekunden tills den svarar.",
     "linked": "Ansluten",
     "press": "Tryck på dess mittknapp",
-    "none": "Letar efter Hue Bridge-enheter i nätverket…"
+    "none": "Letar efter Hue Bridge-enheter i nätverket…",
+    "failed": "Det går inte att ansluta: __message__"
   },
   "buttons": {
     "next": "Nästa"
   },
   "device": {
     "connecting": "Ansluter till Hue Bridge…",
-    "unreachable": "Det går inte att nå Hue Bridge."
+    "unreachable": "Det går inte att nå Hue Bridge.",
+    "refused": "Hue Bridge accepterar inte längre Homey. Lägg till en Friends of Hue-brytare och tryck på mittknappen på Hue Bridge när du uppmanas; då fungerar den här brytaren igen."
   },
   "ramp": {
     "not_a_range": "Det här värdet kan inte höjas och sänkas: det har inget intervall."
+  },
+  "pair": {
+    "refused": "Hue Bridge accepterar inte längre Homey. Gå tillbaka och tryck på dess mittknapp igen."
   }
 }

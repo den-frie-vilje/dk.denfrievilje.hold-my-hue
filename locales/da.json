@@ -4,16 +4,21 @@
     "intro": "Tryk på den runde link-knap på den Hue Bridge, dine kontakter er parret med. Homey spørger hver bro herunder én gang i sekundet, til den svarer.",
     "linked": "Forbundet",
     "press": "Tryk på dens link-knap",
-    "none": "Leder efter Hue-broer på netværket…"
+    "none": "Leder efter Hue-broer på netværket…",
+    "failed": "Kan ikke forbinde: __message__"
   },
   "buttons": {
     "next": "Næste"
   },
   "device": {
     "connecting": "Forbinder til Hue Bridge…",
-    "unreachable": "Hue Bridge kan ikke nås."
+    "unreachable": "Hue Bridge kan ikke nås.",
+    "refused": "Hue Bridge accepterer ikke længere Homey. Tilføj en Friends of Hue-kontakt, og tryk på broens link-knap, når du bliver bedt om det; så virker denne kontakt igen."
   },
   "ramp": {
     "not_a_range": "Denne værdi kan ikke skrues op og ned: den har intet spænd."
+  },
+  "pair": {
+    "refused": "Hue Bridge accepterer ikke længere Homey. Gå tilbage, og tryk på dens link-knap igen."
   }
 }

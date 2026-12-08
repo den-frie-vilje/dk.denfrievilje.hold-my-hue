@@ -4,16 +4,21 @@
     "intro": "Press the round link button on the Hue Bridge your switches are paired to. Homey asks each bridge below once a second until it answers.",
     "linked": "Connected",
     "press": "Press its link button",
-    "none": "Looking for Hue bridges on the network…"
+    "none": "Looking for Hue bridges on the network…",
+    "failed": "Can't connect: __message__"
   },
   "buttons": {
     "next": "Next"
   },
   "device": {
     "connecting": "Connecting to the Hue Bridge…",
-    "unreachable": "The Hue Bridge can't be reached."
+    "unreachable": "The Hue Bridge can't be reached.",
+    "refused": "The Hue Bridge no longer accepts Homey. Add a Friends of Hue switch and press the bridge's link button when asked; this switch then works again."
   },
   "ramp": {
     "not_a_range": "This value can't be turned up and down: it has no range."
+  },
+  "pair": {
+    "refused": "The Hue Bridge no longer accepts Homey. Go back and press its link button again."
   }
 }

@@ -4,16 +4,21 @@
     "intro": "Drücken Sie die runde mittlere Taste auf der Hue Bridge, mit der Ihre Schalter gekoppelt sind. Homey fragt jede Bridge unten einmal pro Sekunde an, bis sie antwortet.",
     "linked": "Verbunden",
     "press": "Mittlere Taste drücken",
-    "none": "Hue Bridges im Netzwerk werden gesucht…"
+    "none": "Hue Bridges im Netzwerk werden gesucht…",
+    "failed": "Verbindung nicht möglich: __message__"
   },
   "buttons": {
     "next": "Weiter"
   },
   "device": {
     "connecting": "Verbindung zur Hue Bridge wird hergestellt…",
-    "unreachable": "Die Hue Bridge ist nicht erreichbar."
+    "unreachable": "Die Hue Bridge ist nicht erreichbar.",
+    "refused": "Die Hue Bridge akzeptiert Homey nicht mehr. Fügen Sie einen Friends of Hue Switch hinzu und drücken Sie die mittlere Taste der Bridge, wenn Sie dazu aufgefordert werden; danach funktioniert dieser Schalter wieder."
   },
   "ramp": {
     "not_a_range": "Dieser Wert lässt sich nicht hoch- und herunterregeln: Er hat keinen Bereich."
+  },
+  "pair": {
+    "refused": "Die Hue Bridge akzeptiert Homey nicht mehr. Gehen Sie zurück und drücken Sie erneut ihre mittlere Taste."
   }
 }

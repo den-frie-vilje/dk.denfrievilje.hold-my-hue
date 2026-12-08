@@ -180,6 +180,69 @@ describe('HoldDetector', () => {
     assert.deepEqual(heard, ['400 pressed topLeft']);
   });
 
+  it("calls a press that arrived late a hold, by the bridge's own times", () => {
+    // a tap, then a 1.8 s hold whose press waited behind the tap's release on the bridge
+    const heard = replay(
+      [
+        [40, press('topLeft', 0)],
+        [1000, release('topLeft', 150)],
+        [2000, press('topLeft', 1300)],
+        [3140, release('topLeft', 3100)],
+      ],
+      6000,
+    );
+    assert.deepEqual(heard, [
+      '1000 pressed topLeft',
+      '3140 holdStarted topLeft',
+      '3140 held topLeft 1',
+      '3140 released topLeft released 1/2',
+    ]);
+  });
+
+  it('calls a hold a tap after all when its release, late, shows a short press', () => {
+    const heard = replay(
+      [
+        [0, press('topLeft', 0)],
+        [1400, release('topLeft', 150)],
+      ],
+      5000,
+    );
+    assert.deepEqual(heard, [
+      '1300 holdStarted topLeft',
+      '1300 held topLeft 1',
+      '1400 released topLeft released 1/0',
+      '1400 pressed topLeft',
+    ]);
+  });
+
+  it("still hears a button after the bridge's clock steps back", () => {
+    const heard = replay(
+      [
+        [0, press('topLeft', 5000)],
+        [300, release('topLeft', 5150)],
+        [2000, press('topLeft', 100)],
+        [2300, release('topLeft', 250)],
+      ],
+      5000,
+    );
+    assert.deepEqual(heard, ['300 pressed topLeft', '2300 pressed topLeft']);
+  });
+
+  it('takes new times from the next press on', () => {
+    const heard: string[] = [];
+    const detector = new HoldDetector((event) => {
+      heard.push(`${Date.now()} ${describeEvent(event)}`);
+    });
+    detector.retime({ holdThreshold: 1300, stepInterval: 1000, holdLimit: 6000 });
+    detector.receive([{ button: 'topLeft', event: 'initial_press', updated: 0 }]);
+    advanceTo(3400);
+    detector.close();
+    assert.deepEqual(
+      heard.filter((line) => line.includes('held ')),
+      ['1300 held topLeft 1', '2300 held topLeft 2', '3300 held topLeft 3'],
+    );
+  });
+
   it('tells how many steps a hold has taken, and nothing once it ends', () => {
     const detector = new HoldDetector(() => undefined);
     detector.receive([{ button: 'topLeft', event: 'initial_press', updated: 0 }]);

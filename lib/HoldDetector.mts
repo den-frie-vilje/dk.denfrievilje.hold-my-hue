@@ -82,9 +82,9 @@ type ButtonState =
 /** Follows every button of one switch. */
 export class HoldDetector {
   readonly #emit: (event: HoldEvent) => void;
-  readonly #timing: HoldTiming;
+  #timing: HoldTiming;
   // steps fall at the threshold and every interval after it, while still short of the limit
-  readonly #mostSteps: number;
+  #mostSteps: number;
   readonly #states = new Map<string, ButtonState>();
   readonly #lastUpdated = new Map<string, number>();
 
@@ -92,7 +92,13 @@ export class HoldDetector {
   constructor(emit: (event: HoldEvent) => void, timing: HoldTiming = DEFAULT_HOLD_TIMING) {
     this.#emit = emit;
     this.#timing = timing;
-    this.#mostSteps = Math.ceil((timing.holdLimit - timing.holdThreshold) / timing.stepInterval);
+    this.#mostSteps = mostSteps(timing);
+  }
+
+  /** Takes new times from the next press on; a hold under way keeps the times it started with. */
+  retime(timing: HoldTiming): void {
+    this.#timing = timing;
+    this.#mostSteps = mostSteps(timing);
   }
 
   /** Takes the reports of one message from the bridge, which may hold several, in any order. */
@@ -118,8 +124,9 @@ export class HoldDetector {
   }
 
   #receive({ button, event, updated }: ButtonReport) {
-    const last = this.#lastUpdated.get(button);
-    if (last !== undefined && updated <= last) return;
+    // the same report twice is news once; an earlier time is still news, as the bridge's clock
+    // can step back when it restarts
+    if (this.#lastUpdated.get(button) === updated) return;
     this.#lastUpdated.set(button, updated);
     const state = this.#states.get(button);
     if (event === 'initial_press') {
@@ -130,16 +137,34 @@ export class HoldDetector {
       this.#states.delete(button);
       if (state) clear(state);
       // a release whose press was missed still means the button was pressed
-      if (!state || state.kind === 'pressed') this.#emit({ type: 'pressed', button });
-      else if (state.kind === 'holding')
+      if (!state) this.#emit({ type: 'pressed', button });
+      else if (state.kind === 'pressed') this.#released(button, updated - state.pressedAt);
+      else if (state.kind === 'holding') {
+        const stepsUntilRelease = this.#stepsWithin(updated - state.pressedAt);
         this.#emit({
           type: 'released',
           button,
           ended: 'released',
           steps: state.steps,
-          stepsUntilRelease: this.#stepsWithin(updated - state.pressedAt),
+          stepsUntilRelease,
         });
+        // by the bridge's own times this was a tap, whose release arrived late
+        if (stepsUntilRelease === 0) this.#emit({ type: 'pressed', button });
+      }
     }
+  }
+
+  // a release before the hold began here: by the bridge's own times a tap, or a hold whose press
+  // arrived late, having waited behind other messages on the bridge
+  #released(button: string, heldFor: number) {
+    const stepsUntilRelease = this.#stepsWithin(heldFor);
+    if (stepsUntilRelease === 0) {
+      this.#emit({ type: 'pressed', button });
+      return;
+    }
+    this.#emit({ type: 'holdStarted', button });
+    this.#emit({ type: 'held', button, step: 1 });
+    this.#emit({ type: 'released', button, ended: 'released', steps: 1, stepsUntilRelease });
   }
 
   #press(button: string, pressedAt: number) {
@@ -184,6 +209,10 @@ export class HoldDetector {
     if (heldFor < holdThreshold) return 0;
     return Math.min(Math.floor((heldFor - holdThreshold) / stepInterval) + 1, this.#mostSteps);
   }
+}
+
+function mostSteps({ holdLimit, holdThreshold, stepInterval }: HoldTiming) {
+  return Math.ceil((holdLimit - holdThreshold) / stepInterval);
 }
 
 function clear(state: ButtonState) {

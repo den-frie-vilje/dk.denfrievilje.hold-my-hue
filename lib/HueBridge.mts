@@ -33,6 +33,22 @@ export interface EventContainer {
   readonly data: readonly Resource[];
 }
 
+/** The bridge answered with an HTTP error status, such as 403 for a key it no longer knows. */
+export class BridgeAnswerError extends Error {
+  /** The HTTP status the bridge answered with. */
+  readonly status: number;
+
+  /** Names the request and the status the bridge gave it. */
+  constructor(status: number, what: string) {
+    super(`The bridge answered ${status} to ${what}`);
+    this.status = status;
+  }
+}
+
+/** Whether the bridge refused the application key: it was reset, or the app's key was removed. */
+export const isKeyRefused = (error: unknown): boolean =>
+  error instanceof BridgeAnswerError && (error.status === 401 || error.status === 403);
+
 /** Thrown while pairing until someone presses the bridge's link button (error type 101). */
 export class LinkButtonNotPressedError extends Error {
   /** Names the press that is missing. */
@@ -84,10 +100,16 @@ export async function bridgeRequest(
         let text = '';
         response.setEncoding('utf8');
         response.on('data', (chunk: string) => (text += chunk));
+        // a connection closed before the answer is complete would otherwise never settle
+        response.on('error', reject);
+        response.on('close', () => {
+          if (!response.complete)
+            reject(new Error(`The bridge closed the connection during ${method} ${path}`));
+        });
         response.on('end', () => {
           const status = response.statusCode ?? 0;
           if (status >= 400) {
-            reject(new Error(`The bridge answered ${status} to ${method} ${path}`));
+            reject(new BridgeAnswerError(status, `${method} ${path}`));
             return;
           }
           try {
@@ -211,7 +233,13 @@ export function listenToEvents(
   const open = () => {
     const parser = new EventStreamParser();
     let failed = false;
+    // a bridge that takes the connection and never answers would hold the stream for ever; once
+    // the answer has begun, the stream may stay silent as long as it likes
+    const unanswered = setTimeout(() => {
+      request?.destroy(new Error('The event stream did not answer'));
+    }, 15_000);
     const fail = (error: Error) => {
+      clearTimeout(unanswered);
       if (failed) return;
       failed = true;
       reconnect(error);
@@ -226,9 +254,10 @@ export function listenToEvents(
         },
       },
       (response) => {
+        clearTimeout(unanswered);
         if (response.statusCode !== 200) {
           response.resume();
-          fail(new Error(`The event stream answered ${response.statusCode ?? 0}`));
+          fail(new BridgeAnswerError(response.statusCode ?? 0, 'the event stream'));
           return;
         }
         failures = 0;
@@ -270,19 +299,24 @@ export function listenToEvents(
 
 /** The button reports in one message from the event stream, each named by its button's id. */
 export function buttonReportsIn(containers: readonly EventContainer[]): ButtonReport[] {
+  // the containers come from the bridge as JSON, unchecked: anything not shaped as expected is
+  // passed over rather than allowed to throw inside the stream's handler
+  const isObject = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null;
   const reports: ButtonReport[] = [];
-  for (const container of containers) {
-    // the containers come from the bridge as JSON, unchecked
-    const resources: unknown = container.data;
-    if (container.type !== 'update' || !Array.isArray(resources)) continue;
-    for (const resource of container.data) {
-      if (resource.type !== 'button') continue;
-      const report = (resource['button'] as { button_report?: unknown } | undefined)?.button_report;
-      if (typeof report !== 'object' || report === null) continue;
-      const { event, updated } = report as { event?: unknown; updated?: unknown };
+  for (const container of containers as readonly unknown[]) {
+    if (!isObject(container) || container['type'] !== 'update') continue;
+    const resources = container['data'];
+    if (!Array.isArray(resources)) continue;
+    for (const resource of resources as readonly unknown[]) {
+      if (!isObject(resource) || resource['type'] !== 'button') continue;
+      const button = resource['button'];
+      const report = isObject(button) ? button['button_report'] : undefined;
+      if (!isObject(report)) continue;
+      const { event, updated } = report;
       const time = typeof updated === 'string' ? Date.parse(updated) : NaN;
-      if (typeof event === 'string' && !Number.isNaN(time))
-        reports.push({ button: resource.id, event, updated: time });
+      if (typeof resource['id'] === 'string' && typeof event === 'string' && !Number.isNaN(time))
+        reports.push({ button: resource['id'], event, updated: time });
     }
   }
   return reports;

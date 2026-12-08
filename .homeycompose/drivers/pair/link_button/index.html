@@ -39,6 +39,21 @@
     var list = document.getElementById('bridges');
     var status = document.getElementById('status');
     var timer = null;
+    // once the user moves on, nothing here asks the bridges again or moves on a second time
+    var done = false;
+
+    function next() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      Homey.nextView();
+    }
+
+    function stateOf(bridge) {
+      if (bridge.linked) return Homey.__('link.linked');
+      if (bridge.problem) return Homey.__('link.failed', { message: bridge.problem });
+      return Homey.__('link.press');
+    }
 
     function render(bridges) {
       list.textContent = '';
@@ -49,7 +64,7 @@
         name.textContent = bridge.name;
         var state = document.createElement('span');
         state.className = 'state';
-        state.textContent = Homey.__(bridge.linked ? 'link.linked' : 'link.press');
+        state.textContent = stateOf(bridge);
         item.append(name, state);
         list.append(item);
       });
@@ -65,14 +80,11 @@
           status.textContent = (error && error.message) || String(error);
         })
         .then(function () {
-          timer = setTimeout(poll, 1000);
+          if (!done) timer = setTimeout(poll, 1000);
         });
     }
 
-    document.getElementById('next').addEventListener('click', function () {
-      clearTimeout(timer);
-      Homey.nextView();
-    });
+    document.getElementById('next').addEventListener('click', next);
 
     Homey.emit('bridges')
       .then(render)
@@ -81,8 +93,8 @@
           return !bridge.linked;
         });
         // with every bridge linked there is nothing to press
-        if (bridges.length > 0 && !waiting) Homey.nextView();
-        else poll();
+        if (bridges.length > 0 && !waiting) next();
+        else if (!done) poll();
       })
       .catch(function (error) {
         status.textContent = (error && error.message) || String(error);
