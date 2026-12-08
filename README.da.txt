@@ -1,0 +1,3 @@
+Med Button Hold for Hue kan Homey høre, hvor længe du holder en knap nede på en batterifri Works with Hue-vægkontakt, dem der før blev solgt som Friends of Hue. Tryk på den øverste knap for at starte musikken, hold den nede for at skrue op, mens du holder, og gør det samme nedad med knappen under. Et hold kan hæve eller sænke alt, hvad Homey kan ændre trin for trin, som lydstyrken på en højttaler eller lysstyrken på en lampe på et andet system.
+
+Appen taler med din Hue Bridge på dit eget netværk og fungerer side om side med Philips Hue-appen. Slip inden 7 sekunder, for kontakten holder op med at melde et længere tryk. Appen er uafhængig og hverken lavet eller godkendt af Signify.
