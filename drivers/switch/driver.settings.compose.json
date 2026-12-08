@@ -4,16 +4,49 @@
     "type": "number",
     "label": {
       "en": "Time between steps",
-      "da": "Tid mellem trin"
+      "nl": "Tijd tussen stappen",
+      "de": "Zeit zwischen den Schritten",
+      "fr": "Temps entre les pas",
+      "it": "Tempo tra i passi",
+      "sv": "Tid mellan stegen",
+      "no": "Tid mellom stegene",
+      "es": "Tiempo entre pasos",
+      "da": "Tid mellem trin",
+      "ru": "Время между шагами",
+      "pl": "Czas między krokami",
+      "ko": "단계 사이 시간",
+      "ar": "الوقت بين الخطوات"
     },
     "hint": {
       "en": "How often Still being held runs while a button is held.",
-      "da": "Hvor ofte Holdes stadig nede kører, mens en knap holdes nede."
+      "nl": "Hoe vaak “Wordt nog steeds ingedrukt gehouden” wordt uitgevoerd terwijl een knop ingedrukt wordt gehouden.",
+      "de": "Wie oft „Wird weiterhin gedrückt gehalten“ ausgeführt wird, während eine Taste gedrückt gehalten wird.",
+      "fr": "À quelle fréquence « Est toujours maintenu enfoncé » se déclenche tant qu'un bouton est maintenu enfoncé.",
+      "it": "Ogni quanto si attiva «È ancora tenuto premuto» mentre un pulsante è tenuto premuto.",
+      "sv": "Hur ofta ”Hålls fortfarande intryckt” körs medan en knapp hålls intryckt.",
+      "no": "Hvor ofte «Holdes fortsatt inne» kjøres mens en knapp holdes inne.",
+      "es": "Con qué frecuencia se ejecuta «Se sigue manteniendo pulsado» mientras se mantiene pulsado un botón.",
+      "da": "Hvor ofte Holdes stadig nede kører, mens en knap holdes nede.",
+      "ru": "Как часто срабатывает «По-прежнему удерживается», пока кнопка удерживается.",
+      "pl": "Jak często uruchamia się „Jest nadal przytrzymywany”, gdy przycisk jest przytrzymywany.",
+      "ko": "버튼을 누르고 있는 동안 '계속 누르고 있으면'이 실행되는 간격이에요.",
+      "ar": "مدى تكرار تشغيل «لا يزال الضغط مستمرًا» أثناء الضغط المطول على زر."
     },
     "value": 0.5,
     "units": {
       "en": "s",
-      "da": "s"
+      "nl": "s",
+      "de": "s",
+      "fr": "s",
+      "it": "s",
+      "sv": "s",
+      "no": "s",
+      "es": "s",
+      "da": "s",
+      "ru": "с",
+      "pl": "s",
+      "ko": "초",
+      "ar": "ث"
     },
     "attr": {
       "min": 0.2,
