@@ -100,6 +100,12 @@ export class HoldDetector {
     for (const report of reports.toSorted((a, b) => a.updated - b.updated)) this.#receive(report);
   }
 
+  /** How many steps the button's hold has taken, or nothing when the button isn't held. */
+  stepsOf(button: string): number | undefined {
+    const state = this.#states.get(button);
+    return state?.kind === 'holding' ? state.steps : undefined;
+  }
+
   /** Ends every hold, since the event stream dropped and no release can arrive meanwhile. */
   disconnected(): void {
     for (const [button, state] of this.#states) this.#end(button, state, 'lost');

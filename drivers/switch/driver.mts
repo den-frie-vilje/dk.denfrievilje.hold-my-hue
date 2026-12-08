@@ -1,12 +1,15 @@
 import Homey from 'homey';
 
 import type ButtonHoldApp from '../../app.mts';
+import { rampChoices } from '../../lib/homeyDevices.mts';
+import type { RampChoice } from '../../lib/homeyDevices.mts';
 import {
   createApplicationKey,
   getResources,
   LinkButtonNotPressedError,
 } from '../../lib/HueBridge.mts';
 import type { Resource } from '../../lib/HueBridge.mts';
+import type SwitchDevice from './device.mts';
 
 /** What a switch keeps between restarts: its bridge, and the control id of each of its buttons. */
 export interface SwitchStore {
@@ -28,8 +31,25 @@ const DEVICE_TYPE = 'button-hold-for-hue#homey';
 
 /** Works with Hue switches: pairing them through their bridge, and the Flow cards they share. */
 export default class SwitchDriver extends Homey.Driver {
-  /** Lets each trigger run only the Flows set for the button that was used. */
+  /**
+   * Lets each trigger run only the Flows set for the button that was used, and lets the action
+   * bind another device's value to a hold.
+   */
   override async onInit(): Promise<void> {
+    const ramp = this.homey.flow.getActionCard('ramp');
+    ramp.registerArgumentAutocompleteListener('target', async (query: string) =>
+      rampChoices(Object.values(await (await this.#app.devicesApi()).getDevices()), query),
+    );
+    ramp.registerRunListener(
+      async (args: {
+        device: SwitchDevice;
+        button: string;
+        target: RampChoice;
+        change: number;
+      }) => {
+        await args.device.bindToHold(args.button, args.target, args.change);
+      },
+    );
     for (const id of ['pressed', 'hold_started', 'held', 'released'])
       this.homey.flow
         .getDeviceTriggerCard(id)
@@ -66,7 +86,7 @@ export default class SwitchDriver extends Homey.Driver {
 
   get #app() {
     return this.homey.app as Homey.App &
-      Pick<ButtonHoldApp, 'bridges' | 'applicationKey' | 'saveApplicationKey'>;
+      Pick<ButtonHoldApp, 'bridges' | 'applicationKey' | 'saveApplicationKey' | 'devicesApi'>;
   }
 
   #bridges(): PairingBridge[] {

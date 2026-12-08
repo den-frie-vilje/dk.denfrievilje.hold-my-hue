@@ -12,5 +12,8 @@
   "device": {
     "connecting": "Forbinder til Hue Bridge…",
     "unreachable": "Hue Bridge kan ikke nås."
+  },
+  "ramp": {
+    "not_a_range": "Denne værdi kan ikke skrues op og ned: den har intet spænd."
   }
 }

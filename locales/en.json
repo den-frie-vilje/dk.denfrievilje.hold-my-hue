@@ -12,5 +12,8 @@
   "device": {
     "connecting": "Connecting to the Hue Bridge…",
     "unreachable": "The Hue Bridge can't be reached."
+  },
+  "ramp": {
+    "not_a_range": "This value can't be turned up and down: it has no range."
   }
 }

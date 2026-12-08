@@ -180,6 +180,17 @@ describe('HoldDetector', () => {
     assert.deepEqual(heard, ['400 pressed topLeft']);
   });
 
+  it('tells how many steps a hold has taken, and nothing once it ends', () => {
+    const detector = new HoldDetector(() => undefined);
+    detector.receive([{ button: 'topLeft', event: 'initial_press', updated: 0 }]);
+    assert.equal(detector.stepsOf('topLeft'), undefined);
+    advanceTo(2400);
+    assert.equal(detector.stepsOf('topLeft'), 3);
+    detector.receive([{ button: 'topLeft', event: 'short_release', updated: 2400 }]);
+    assert.equal(detector.stepsOf('topLeft'), undefined);
+    detector.close();
+  });
+
   it('ends a hold when the stream drops, and keeps quiet about a release after it', () => {
     const heard = replay(
       [

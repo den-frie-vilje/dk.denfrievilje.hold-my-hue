@@ -13,13 +13,15 @@
     "da": "Button Hold for Hue"
   },
   "description": {
-    "en": "Hold a button on a Works with Hue switch to turn up the volume, or anything else",
-    "da": "Hold en knap på en Works with Hue-kontakt nede for at skrue op for lyden, eller hvad du vil"
+    "en": "Turn anything up and down, the way you dim your lights",
+    "da": "Skru op og ned for alt, ligesom du dæmper lyset"
   },
   "category": [
     "tools"
   ],
-  "permissions": [],
+  "permissions": [
+    "homey:manager:api"
+  ],
   "author": {
     "name": "Ole Kristensen"
   },
@@ -274,6 +276,95 @@
                 }
               }
             ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "ramp",
+        "title": {
+          "en": "Turn a value up or down while a button is held...",
+          "da": "Skru en værdi op eller ned, mens en knap holdes nede..."
+        },
+        "titleFormatted": {
+          "en": "While [[button]] is held, change [[target]] by [[change]] per step",
+          "da": "Mens [[button]] holdes nede, ændr [[target]] med [[change]] pr. trin"
+        },
+        "hint": {
+          "en": "Start it from a Flow that runs when the button is being held. At every step the value changes by a share of its range, and when the button is let go it stays where it stood at that moment.",
+          "da": "Start det fra et Flow, der kører, når knappen holdes nede. Ved hvert trin ændres værdien med en andel af sit spænd, og når knappen slippes, bliver den, hvor den stod i det øjeblik."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch"
+          },
+          {
+            "name": "button",
+            "type": "dropdown",
+            "title": {
+              "en": "Button",
+              "da": "Knap"
+            },
+            "values": [
+              {
+                "id": "top_left",
+                "title": {
+                  "en": "Top left",
+                  "da": "Øverst til venstre"
+                }
+              },
+              {
+                "id": "bottom_left",
+                "title": {
+                  "en": "Bottom left",
+                  "da": "Nederst til venstre"
+                }
+              },
+              {
+                "id": "top_right",
+                "title": {
+                  "en": "Top right",
+                  "da": "Øverst til højre"
+                }
+              },
+              {
+                "id": "bottom_right",
+                "title": {
+                  "en": "Bottom right",
+                  "da": "Nederst til højre"
+                }
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "type": "autocomplete",
+            "title": {
+              "en": "Value",
+              "da": "Værdi"
+            },
+            "placeholder": {
+              "en": "Speaker: Volume",
+              "da": "Højttaler: Lydstyrke"
+            }
+          },
+          {
+            "name": "change",
+            "type": "range",
+            "title": {
+              "en": "Change per step",
+              "da": "Ændring pr. trin"
+            },
+            "min": -0.25,
+            "max": 0.25,
+            "step": 0.01,
+            "value": 0.05,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
           }
         ]
       }

@@ -1,8 +1,10 @@
 import Homey from 'homey';
+import { HomeyAPI } from 'homey-api';
 
 import { buttonReportsIn, listenToEvents } from './lib/HueBridge.mts';
 import type { BridgeAddress } from './lib/HueBridge.mts';
 import type { ButtonReport } from './lib/HoldDetector.mts';
+import type { DevicesApi } from './lib/homeyDevices.mts';
 
 /** What a switch hears from its bridge. */
 export interface BridgeListener {
@@ -23,6 +25,7 @@ interface Stream {
 /** The Homey app: the bridges it has keys for, with one event stream each that their switches share. */
 export default class ButtonHoldApp extends Homey.App {
   readonly #streams = new Map<string, Stream>();
+  #devicesApi: Promise<DevicesApi> | undefined;
 
   /** Follows the bridges Homey finds, so a stream moves with its bridge's address. */
   override async onInit(): Promise<void> {
@@ -64,6 +67,20 @@ export default class ButtonHoldApp extends Homey.App {
   saveApplicationKey(bridgeId: string, applicationKey: string): void {
     this.homey.settings.set(`applicationKey.${bridgeId}`, applicationKey);
     this.#open(bridgeId);
+  }
+
+  /** Homey's Web API for other apps' devices, which a hold can turn up and down. */
+  devicesApi(): Promise<DevicesApi> {
+    this.#devicesApi ??= (
+      HomeyAPI.createAppAPI({ homey: this.homey as never }) as Promise<{ devices: DevicesApi }>
+    )
+      .then((api) => api.devices)
+      .catch((error: unknown) => {
+        // try again next time rather than keep the failure
+        this.#devicesApi = undefined;
+        throw error;
+      });
+    return this.#devicesApi;
   }
 
   /** Lets a switch hear its bridge until the function returned is called. */
