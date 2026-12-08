@@ -8,3 +8,7 @@ env.json
 drivers/*/pair/
 # research reports copied out of agent sessions, the sources for docs/prior-work.md
 .research/
+# renders of the icon and images, for looking at
+.renders/
+# texts exported for translation by tools/translations.py, and the translations
+.translations/
