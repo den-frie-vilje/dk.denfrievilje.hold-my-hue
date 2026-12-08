@@ -12,3 +12,5 @@ drivers/*/pair/
 .renders/
 # texts exported for translation by tools/translations.py, and the translations
 .translations/
+# written by tools/icons.py and tools/images.py
+art/build/

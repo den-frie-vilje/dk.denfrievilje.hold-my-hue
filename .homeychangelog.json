@@ -1,6 +1,6 @@
 {
   "1.0.0": {
-    "en": "First release. Hold a button on a Works with Hue switch to turn the volume up or down, or anything else Homey can change by a step.",
-    "da": "Første udgivelse. Hold en knap nede på en Works with Hue-kontakt for at skrue op eller ned for lyden, eller for alt andet, Homey kan ændre trin for trin."
+    "en": "First release. Turn anything up and down from a Works with Hue switch, the way it dims your lights.",
+    "da": "Første udgivelse. Skru op og ned for alt fra en Works with Hue-kontakt, ligesom den dæmper lyset."
   }
 }

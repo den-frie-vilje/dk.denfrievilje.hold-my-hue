@@ -1,0 +1,94 @@
+# Button Hold for Hue
+
+A Homey app that lets a Works with Hue wall switch turn anything up and down, the way it dims your
+lights. Hold a button and the music gets louder while you hold it; hold the one below and it gets
+quieter. A short press still does what a press does, such as starting or pausing the music.
+
+It works with the switches once sold as Friends of Hue, through the Hue Bridge they are paired to,
+on your own network, and alongside the Philips Hue app.
+
+## What a switch gets
+
+Each switch gets four Flow triggers. Each has a button argument (top left, bottom left, top right,
+bottom right), so one Flow listens to one button.
+
+| Trigger                           | Runs                                                                                   | Token                 |
+| --------------------------------- | -------------------------------------------------------------------------------------- | --------------------- |
+| _Button_ is pressed               | After a short press, about a second after it, once the bridge has reported the release | none                  |
+| _Button_ is being held            | Once, when the button has been held for 1.3 seconds                                    | none                  |
+| _Button_ is still being held      | When the hold starts, and again at every step while the button is held                 | Step, counting from 1 |
+| _Button_ is released after a hold | When a held button is let go, or after 6 seconds                                       | none                  |
+
+The time between steps is a setting on each switch, half a second unless you change it.
+
+## Turning things up and down
+
+A Flow pairs _is still being held_ with one of Homey's relative cards, which change a value from
+where it is:
+
+| When                            | Then                                      |
+| ------------------------------- | ----------------------------------------- |
+| Top left is pressed             | Play, on the speaker                      |
+| Top left is still being held    | Set relative volume, +3 %, on the speaker |
+| Bottom left is pressed          | Pause, on the speaker                     |
+| Bottom left is still being held | Set relative volume, −3 %, on the speaker |
+
+_Set relative dim-level_ does the same for a lamp on another system. At half a second between
+steps, a hold of the full 6 seconds takes ten steps.
+
+## Setting up
+
+1. In the Philips Hue app, choose to configure the switch in another app, or set the buttons you
+   use here to do nothing, so the bridge doesn't also act on them.
+2. In Homey, add a device, choose Button Hold for Hue and then Works with Hue switch.
+3. Press the link button on the Hue Bridge when Homey asks. Homey finds the bridge on the network
+   and asks it once a second until the button is pressed; it does this once per bridge.
+4. Choose the switches to add.
+
+## What the bridge does not tell
+
+The bridge reports only a press and a release for these switches, never a hold, so the app times
+holds itself. It sends at most one message a second, so a tap is reported about a second after it
+happens, since until the release arrives a tap cannot be told from the start of a hold. A hold
+ends at 6 seconds whether or not the button is still down: a switch held for 7 seconds or more
+stops reporting its release. The measurements behind this are in
+[docs/protocol.md](docs/protocol.md).
+
+## Development
+
+```
+npm install
+npm run check       # typecheck, lint, formatting and tests, as before a commit
+npm test            # node:test, with presses recorded from a real switch
+npx homey app validate --level publish
+npx homey app run   # on the Homey selected with `npx homey select`
+```
+
+Formatting is Prettier's and linting ESLint's, set up as in Samsung TV Local and Athom's own Homey
+CLI. Everything a module exports carries a doc comment in full sentences. The Python tools are
+formatted and checked with Ruff (`ruff format tools`, `ruff check tools`).
+
+`lib/HueBridge.mts` is the bridge client: CLIP API v2 over HTTPS, the certificate checked against
+Hue's root certificates and the bridge id, and the event stream. `lib/HoldDetector.mts` turns a
+switch's presses and releases into taps, holds and their steps, and holds no Homey code; its tests
+replay press sequences recorded from a switch. `app.mts` keeps one event stream per bridge, and the
+classes under `drivers/switch` connect the detector to Homey's Flow cards.
+
+`node tools/bridge.mts pair <address>`, `buttons` and `record` talk to a real bridge from a
+development machine, and `record` logs the event stream with arrival times. `tools/icons.py` draws
+both icons in the switch's measured proportions, with Lucide's thermometer and volume icons (ISC,
+their notice travels inside the app icon) and the outline of Homey's own four-button controller
+icon. `tools/images.py` cuts the store images from `art/sources/generated`, made with Figma's image
+model. `tools/translations.py` exports the texts for translation and applies them back.
+
+[docs/protocol.md](docs/protocol.md) is the protocol reference and what was measured on a real
+bridge, [docs/prior-work.md](docs/prior-work.md) surveys how other platforms handle holds, and
+[DECISIONS.md](DECISIONS.md) records the decisions.
+
+## Licence
+
+Released under the GNU General Public License v3.0 or later; see [LICENSE](LICENSE).
+
+Philips Hue, Hue and Friends of Hue are trademarks of Signify, and FUGA is a trademark of Schneider
+Electric. This is an independent app, neither made nor endorsed by either, and it reaches the bridge
+over the local network only.
