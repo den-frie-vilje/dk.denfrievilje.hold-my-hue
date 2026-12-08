@@ -1,0 +1,91 @@
+<!-- The bridges Homey found, and the link button to press on each one it has no key for yet. Copied
+     into the driver by Homey compose. Styled with Homey's style library:
+     apps.developer.homey.app/advanced/custom-views/html-and-css-styling -->
+<style>
+  .intro {
+    margin: 0 0 var(--homey-su-2);
+  }
+  .bridge {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--homey-su-2);
+    padding: var(--homey-su-1) 0;
+  }
+  .state {
+    color: var(--homey-color-text-light);
+  }
+  .status {
+    min-height: 20px;
+    margin: var(--homey-su-1) 0 0;
+    font-size: var(--homey-font-size-small);
+    color: var(--homey-color-text-light);
+  }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="link.title"></h1>
+</header>
+
+<div class="homey-form-group">
+  <p class="intro" data-i18n="link.intro"></p>
+  <ul id="bridges"></ul>
+  <p class="status" id="status" role="status"></p>
+</div>
+
+<button class="homey-button-primary-full" id="next" type="button" data-i18n="buttons.next"></button>
+
+<script type="application/javascript">
+  (function () {
+    var list = document.getElementById('bridges');
+    var status = document.getElementById('status');
+    var timer = null;
+
+    function render(bridges) {
+      list.textContent = '';
+      bridges.forEach(function (bridge) {
+        var item = document.createElement('li');
+        item.className = 'bridge';
+        var name = document.createElement('span');
+        name.textContent = bridge.name;
+        var state = document.createElement('span');
+        state.className = 'state';
+        state.textContent = Homey.__(bridge.linked ? 'link.linked' : 'link.press');
+        item.append(name, state);
+        list.append(item);
+      });
+      status.textContent = bridges.length === 0 ? Homey.__('link.none') : '';
+      return bridges;
+    }
+
+    // asks every bridge without a key, once a second, while the page is open
+    function poll() {
+      Homey.emit('link')
+        .then(render)
+        .catch(function (error) {
+          status.textContent = (error && error.message) || String(error);
+        })
+        .then(function () {
+          timer = setTimeout(poll, 1000);
+        });
+    }
+
+    document.getElementById('next').addEventListener('click', function () {
+      clearTimeout(timer);
+      Homey.nextView();
+    });
+
+    Homey.emit('bridges')
+      .then(render)
+      .then(function (bridges) {
+        var waiting = bridges.some(function (bridge) {
+          return !bridge.linked;
+        });
+        // with every bridge linked there is nothing to press
+        if (bridges.length > 0 && !waiting) Homey.nextView();
+        else poll();
+      })
+      .catch(function (error) {
+        status.textContent = (error && error.message) || String(error);
+      });
+  })();
+</script>

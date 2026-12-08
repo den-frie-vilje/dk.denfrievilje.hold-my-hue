@@ -1,0 +1,16 @@
+{
+  "link": {
+    "title": "Tryk på link-knappen",
+    "intro": "Tryk på den runde link-knap på den Hue Bridge, dine kontakter er parret med. Homey spørger hver bro herunder én gang i sekundet, til den svarer.",
+    "linked": "Forbundet",
+    "press": "Tryk på dens link-knap",
+    "none": "Leder efter Hue-broer på netværket…"
+  },
+  "buttons": {
+    "next": "Næste"
+  },
+  "device": {
+    "connecting": "Forbinder til Hue Bridge…",
+    "unreachable": "Hue Bridge kan ikke nås."
+  }
+}

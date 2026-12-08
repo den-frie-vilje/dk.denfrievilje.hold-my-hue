@@ -1,0 +1,34 @@
+{
+  "name": {
+    "en": "Works with Hue switch",
+    "da": "Works with Hue-kontakt"
+  },
+  "class": "button",
+  "capabilities": [],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "pair": [
+    {
+      "id": "link_button",
+      "$template": "link_button",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

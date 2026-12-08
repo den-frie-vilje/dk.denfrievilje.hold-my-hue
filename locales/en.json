@@ -1,0 +1,16 @@
+{
+  "link": {
+    "title": "Press the link button",
+    "intro": "Press the round link button on the Hue Bridge your switches are paired to. Homey asks each bridge below once a second until it answers.",
+    "linked": "Connected",
+    "press": "Press its link button",
+    "none": "Looking for Hue bridges on the network…"
+  },
+  "buttons": {
+    "next": "Next"
+  },
+  "device": {
+    "connecting": "Connecting to the Hue Bridge…",
+    "unreachable": "The Hue Bridge can't be reached."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dk.denfrievilje.button-hold-for-hue",
+  "version": "1.0.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "source": "https://github.com/den-frie-vilje/dk.denfrievilje.button-hold-for-hue",
+  "platforms": ["local"],
+  "name": {
+    "en": "Button Hold for Hue",
+    "da": "Button Hold for Hue"
+  },
+  "description": {
+    "en": "Hold a button on a Works with Hue switch to turn up the volume, or anything else",
+    "da": "Hold en knap på en Works with Hue-kontakt nede for at skrue op for lyden, eller hvad du vil"
+  },
+  "category": ["tools"],
+  "permissions": [],
+  "author": {
+    "name": "Ole Kristensen"
+  }
+}
