@@ -98,6 +98,7 @@ bridge, [docs/prior-work.md](docs/prior-work.md) surveys how other platforms han
 
 Released under the GNU General Public License v3.0 or later; see [LICENSE](LICENSE).
 
-Philips Hue, Hue and Friends of Hue are trademarks of Signify, and FUGA is a trademark of Schneider
-Electric. This is an independent app, neither made nor endorsed by either, and it reaches the bridge
-over the local network only.
+Philips Hue, Hue and Friends of Hue are trademarks of Signify, and LK and FUGA are trademarks of
+Schneider Electric. This is an independent app, not affiliated with Signify or Schneider Electric,
+nor made or endorsed by either, and it reaches the bridge over the local network only. The switch in
+its icons and images is redrawn and rendered from its measurements, not taken from their pictures.
