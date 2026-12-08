@@ -1,0 +1,3 @@
+Met Hold my Hue kan een Friends of Hue wandschakelaar alles hoger en lager zetten, zoals hij je lampen dimt. Houd de bovenste knop ingedrukt en de muziek wordt harder zolang je hem vasthoudt; houd de knop eronder ingedrukt en ze wordt zachter. Een korte druk start of pauzeert de muziek nog steeds, en een lamp op een ander systeem dimt net zo makkelijk.
+
+De app werkt met de schakelaars die de Hue app toevoegt als Friends of Hue schakelaar, ook vermeld als Works with Hue, via je Hue Bridge op je eigen netwerk en naast de Philips Hue app. Laat binnen 7 seconden los, want de schakelaar meldt een langere druk niet meer. Dit is een onafhankelijke app, niet gemaakt of goedgekeurd door Signify.

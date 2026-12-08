@@ -1,0 +1,3 @@
+Med Hold my Hue kan en Friends of Hue-veggbryter skru opp og ned for hva som helst, slik den dimmer lyset. Hold inne den øverste knappen, så blir musikken høyere mens du holder; hold inne knappen under, så blir den lavere. Et kort trykk starter eller pauser fortsatt musikken, og en lampe på et annet system dimmes like lett.
+
+Appen fungerer med bryterne som Hue-appen legger til som Friends of Hue switch, også oppført som Works with Hue, gjennom din Hue Bridge på ditt eget nettverk og side om side med Philips Hue-appen. Slipp innen 7 sekunder, siden bryteren slutter å melde et lengre trykk. Dette er en uavhengig app, verken laget eller godkjent av Signify.

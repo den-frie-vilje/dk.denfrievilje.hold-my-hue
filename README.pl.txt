@@ -1,0 +1,3 @@
+Hold my Hue pozwala, by przełącznik ścienny Friends of Hue zwiększał i zmniejszał wszystko tak, jak przyciemnia światło. Przytrzymaj górny przycisk, a muzyka staje się głośniejsza, dopóki go trzymasz; przytrzymaj przycisk pod nim, a staje się cichsza. Krótkie naciśnięcie nadal uruchamia lub wstrzymuje muzykę, a lampę w innym systemie przyciemnia się równie łatwo.
+
+Aplikacja działa z przełącznikami, które aplikacja Hue dodaje jako Przełącznik Friends of Hue, znanymi też jako Works with Hue, przez Hue Bridge we własnej sieci i równolegle z aplikacją Philips Hue. Puść przycisk w ciągu 7 sekund, ponieważ przełącznik przestaje zgłaszać dłuższe przytrzymanie. To niezależna aplikacja, która nie została stworzona ani zatwierdzona przez firmę Signify.

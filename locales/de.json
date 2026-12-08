@@ -1,0 +1,19 @@
+{
+  "link": {
+    "title": "Die mittlere Taste der Bridge drücken",
+    "intro": "Drücken Sie die runde mittlere Taste auf der Hue Bridge, mit der Ihre Schalter gekoppelt sind. Homey fragt jede Bridge unten einmal pro Sekunde an, bis sie antwortet.",
+    "linked": "Verbunden",
+    "press": "Mittlere Taste drücken",
+    "none": "Hue Bridges im Netzwerk werden gesucht…"
+  },
+  "buttons": {
+    "next": "Weiter"
+  },
+  "device": {
+    "connecting": "Verbindung zur Hue Bridge wird hergestellt…",
+    "unreachable": "Die Hue Bridge ist nicht erreichbar."
+  },
+  "ramp": {
+    "not_a_range": "Dieser Wert lässt sich nicht hoch- und herunterregeln: Er hat keinen Bereich."
+  }
+}

@@ -9,11 +9,33 @@
   ],
   "name": {
     "en": "Hold my Hue",
-    "da": "Hold my Hue"
+    "nl": "Hold my Hue",
+    "de": "Hold my Hue",
+    "fr": "Hold my Hue",
+    "it": "Hold my Hue",
+    "sv": "Hold my Hue",
+    "no": "Hold my Hue",
+    "es": "Hold my Hue",
+    "da": "Hold my Hue",
+    "ru": "Hold my Hue",
+    "pl": "Hold my Hue",
+    "ko": "Hold my Hue",
+    "ar": "Hold my Hue"
   },
   "description": {
     "en": "Turn anything up and down, the way you dim your lights",
-    "da": "Skru op og ned for alt, ligesom du dæmper lyset"
+    "nl": "Zet alles hoger en lager, zoals je je lampen dimt",
+    "de": "Alles hoch- und herunterregeln, so wie Sie Ihr Licht dimmen",
+    "fr": "Montez et baissez n'importe quoi, comme vous réglez l'intensité de vos lumières",
+    "it": "Alza e abbassa qualsiasi cosa, come regoli l'intensità delle tue luci",
+    "sv": "Höj och sänk vad som helst, på samma sätt som du dimrar ljuset",
+    "no": "Skru opp og ned for hva som helst, slik du dimmer lyset",
+    "es": "Sube y baja lo que quieras, igual que regulas la intensidad de tus luces",
+    "da": "Skru op og ned for alt, ligesom du dæmper lyset",
+    "ru": "Прибавляйте и убавляйте что угодно так же, как яркость света",
+    "pl": "Zwiększaj i zmniejszaj wszystko tak, jak przyciemniasz światło",
+    "ko": "조명 밝기를 조절하듯 무엇이든 올리고 내리세요",
+    "ar": "ارفع أي شيء واخفضه، كما تخفّف إضاءة مصابيحك"
   },
   "category": [
     "tools"

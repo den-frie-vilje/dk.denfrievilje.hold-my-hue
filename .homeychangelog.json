@@ -1,6 +1,17 @@
 {
   "1.0.0": {
     "en": "First release. Turn anything up and down from a Friends of Hue switch, the way it dims your lights.",
-    "da": "Første udgivelse. Skru op og ned for alt fra en Friends of Hue-kontakt, ligesom den dæmper lyset."
+    "nl": "Eerste versie. Zet alles hoger en lager met een Friends of Hue schakelaar, zoals hij je lampen dimt.",
+    "de": "Erste Version. Mit einem Friends of Hue Switch alles hoch- und herunterregeln, so wie er Ihr Licht dimmt.",
+    "fr": "Première version. Montez et baissez n'importe quoi depuis un interrupteur Friends of Hue, comme il règle l'intensité de vos lumières.",
+    "it": "Prima versione. Alza e abbassa qualsiasi cosa da un interruttore Friends of Hue, proprio come regola l'intensità delle tue luci.",
+    "sv": "Första versionen. Höj och sänk vad som helst från en Friends of Hue-brytare, på samma sätt som den dimrar ljuset.",
+    "no": "Første versjon. Skru opp og ned for hva som helst fra en Friends of Hue switch, slik den dimmer lyset.",
+    "es": "Primera versión. Sube y baja lo que quieras desde un interruptor Friends of Hue, igual que regula la intensidad de tus luces.",
+    "da": "Første udgivelse. Skru op og ned for alt fra en Friends of Hue-kontakt, ligesom den dæmper lyset.",
+    "ru": "Первый выпуск. Прибавляйте и убавляйте что угодно с выключателя Friends of Hue так же, как он регулирует яркость света.",
+    "pl": "Pierwsze wydanie. Zwiększaj i zmniejszaj wszystko przełącznikiem Friends of Hue tak, jak przyciemnia on światło.",
+    "ko": "첫 번째 릴리스예요. Friends of Hue 스위치로 조명 밝기를 조절하듯 무엇이든 올리고 내릴 수 있어요.",
+    "ar": "الإصدار الأول. ارفع أي شيء واخفضه من مفتاح Friends of Hue، كما يخفّف إضاءة مصابيحك."
   }
 }

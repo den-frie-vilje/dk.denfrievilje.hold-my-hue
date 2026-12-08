@@ -1,0 +1,3 @@
+Hold my Hue permite que un interruptor de pared Friends of Hue suba y baje lo que quieras, igual que regula la intensidad de tus luces. Mantén pulsado el botón de arriba y la música sube mientras lo mantienes; mantén pulsado el de abajo y baja. Una pulsación corta sigue iniciando o pausando la música, y una lámpara de otro sistema se regula con la misma facilidad.
+
+La app funciona con los interruptores que la app Hue añade como Interruptor Friends of Hue, también llamados Works with Hue, a través de tu Hue Bridge en tu propia red y junto con la app Philips Hue. Suelta antes de 7 segundos, ya que el interruptor deja de informar de una pulsación más larga. Es una app independiente, no creada ni respaldada por Signify.

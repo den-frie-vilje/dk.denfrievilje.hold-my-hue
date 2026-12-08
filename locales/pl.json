@@ -1,0 +1,19 @@
+{
+  "link": {
+    "title": "Naciśnij środkowy przycisk Bridge’a",
+    "intro": "Naciśnij okrągły środkowy przycisk na Hue Bridge, z którym sparowane są przełączniki. Homey odpytuje każdy Bridge poniżej raz na sekundę, aż odpowie.",
+    "linked": "Połączono",
+    "press": "Naciśnij jego środkowy przycisk",
+    "none": "Wyszukiwanie urządzeń Hue Bridge w sieci…"
+  },
+  "buttons": {
+    "next": "Dalej"
+  },
+  "device": {
+    "connecting": "Łączenie z Hue Bridge…",
+    "unreachable": "Nie można połączyć się z Hue Bridge."
+  },
+  "ramp": {
+    "not_a_range": "Tej wartości nie można zwiększać ani zmniejszać: nie ma zakresu."
+  }
+}

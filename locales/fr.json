@@ -1,0 +1,19 @@
+{
+  "link": {
+    "title": "Appuyer sur le bouton central du pont",
+    "intro": "Appuyez sur le bouton central rond du Hue Bridge auquel vos interrupteurs sont associés. Homey interroge chaque pont ci-dessous une fois par seconde jusqu'à ce qu'il réponde.",
+    "linked": "Connecté",
+    "press": "Appuyez sur son bouton central",
+    "none": "Recherche des ponts Hue sur le réseau…"
+  },
+  "buttons": {
+    "next": "Suivant"
+  },
+  "device": {
+    "connecting": "Connexion au Hue Bridge…",
+    "unreachable": "Le Hue Bridge est injoignable."
+  },
+  "ramp": {
+    "not_a_range": "Cette valeur ne peut être ni montée ni baissée : elle n'a pas de plage."
+  }
+}

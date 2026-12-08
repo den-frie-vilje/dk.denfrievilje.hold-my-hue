@@ -1,7 +1,18 @@
 {
   "name": {
     "en": "Friends of Hue switch",
-    "da": "Friends of Hue-kontakt"
+    "nl": "Friends of Hue schakelaar",
+    "de": "Friends of Hue Switch",
+    "fr": "Interrupteur Friends of Hue",
+    "it": "Interruttore Friends of Hue",
+    "sv": "Friends of Hue-brytare",
+    "no": "Friends of Hue switch",
+    "es": "Interruptor Friends of Hue",
+    "da": "Friends of Hue-kontakt",
+    "ru": "Выключатель Friends of Hue",
+    "pl": "Przełącznik Friends of Hue",
+    "ko": "Friends of Hue 스위치",
+    "ar": "مفتاح Friends of Hue"
   },
   "class": "button",
   "capabilities": [],

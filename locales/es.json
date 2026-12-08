@@ -1,0 +1,19 @@
+{
+  "link": {
+    "title": "Pulsar el botón central del Bridge",
+    "intro": "Pulsa el botón central redondo del Hue Bridge al que están vinculados tus interruptores. Homey pregunta a cada Bridge de abajo una vez por segundo hasta que responde.",
+    "linked": "Conectado",
+    "press": "Pulsa su botón central",
+    "none": "Buscando Hue Bridges en la red…"
+  },
+  "buttons": {
+    "next": "Siguiente"
+  },
+  "device": {
+    "connecting": "Conectando con el Hue Bridge…",
+    "unreachable": "No se puede acceder al Hue Bridge."
+  },
+  "ramp": {
+    "not_a_range": "Este valor no se puede subir ni bajar: no tiene rango."
+  }
+}

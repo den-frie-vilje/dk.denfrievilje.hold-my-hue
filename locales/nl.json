@@ -1,0 +1,19 @@
+{
+  "link": {
+    "title": "Druk op de middelste knop van de Bridge",
+    "intro": "Druk op de ronde middelste knop van de Hue Bridge waarmee je schakelaars zijn gekoppeld. Homey vraagt het elke Bridge hieronder één keer per seconde, totdat die antwoordt.",
+    "linked": "Verbonden",
+    "press": "Druk op de middelste knop",
+    "none": "Er wordt gezocht naar Hue Bridges op het netwerk…"
+  },
+  "buttons": {
+    "next": "Volgende"
+  },
+  "device": {
+    "connecting": "Verbinden met de Hue Bridge…",
+    "unreachable": "De Hue Bridge is niet bereikbaar."
+  },
+  "ramp": {
+    "not_a_range": "Deze waarde kan niet hoger en lager worden gezet: ze heeft geen bereik."
+  }
+}

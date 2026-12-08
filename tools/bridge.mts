@@ -29,10 +29,7 @@ async function pair(host: string) {
   const until = Date.now() + 120_000;
   while (Date.now() < until) {
     try {
-      const applicationKey = await createApplicationKey(
-        { host, bridgeId },
-        'hold-my-hue#tools',
-      );
+      const applicationKey = await createApplicationKey({ host, bridgeId }, 'hold-my-hue#tools');
       await writeFile(STATE, JSON.stringify({ host, bridgeId, applicationKey }, null, 2) + '\n');
       console.log('Paired; the key is in .bridge.json.');
       return;
