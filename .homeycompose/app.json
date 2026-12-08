@@ -43,6 +43,7 @@
   "permissions": [
     "homey:manager:api"
   ],
+  "brandColor": "#5F7563",
   "author": {
     "name": "Ole Kristensen"
   }
