@@ -1,4 +1,4 @@
-// Turns a switch's presses and releases, as the bridge reports them, into taps, holds and the ticks
+// Turns a switch's presses and releases, as the bridge reports them, into taps, holds and the steps
 // of a hold. Works with Hue switches report only `initial_press` and `short_release`, and the bridge
 // sends at most one message a second (docs/protocol.md), so a hold is a press whose release has not
 // arrived after more than that second. aiohue detects holds the same way, on its own clock
@@ -32,26 +32,26 @@ export type HoldEvent =
   | { readonly type: 'pressed'; readonly button: string }
   /** The button has been held past the hold threshold. */
   | { readonly type: 'holdStarted'; readonly button: string }
-  /** One tick of a hold: the first comes with the hold's start, the next every tick interval. */
-  | { readonly type: 'held'; readonly button: string; readonly tick: number }
+  /** One step of a hold: the first comes with the hold's start, the next every step interval. */
+  | { readonly type: 'held'; readonly button: string; readonly step: number }
   /**
-   * The hold ended. `ticksUntilRelease` is how many ticks fit between the press and the release
-   * by the bridge's own times, so a value ramped per tick can be put where it was at the release.
+   * The hold ended. `stepsUntilRelease` is how many steps fit between the press and the release
+   * by the bridge's own times, so a value ramped per step can be put where it was at the release.
    */
   | {
       readonly type: 'released';
       readonly button: string;
       readonly ended: HoldEnd;
-      readonly ticks: number;
-      readonly ticksUntilRelease: number;
+      readonly steps: number;
+      readonly stepsUntilRelease: number;
     };
 
 /** The times, in milliseconds, that shape a hold. */
 export interface HoldTiming {
   /** How long after a press arrives without its release that the press counts as a hold. */
   readonly holdThreshold: number;
-  /** The time between two ticks of a hold. */
-  readonly tickInterval: number;
+  /** The time between two steps of a hold. */
+  readonly stepInterval: number;
   /** How long after a press arrives that its hold ends, whether or not the release has arrived. */
   readonly holdLimit: number;
 }
@@ -63,7 +63,7 @@ export interface HoldTiming {
  */
 export const DEFAULT_HOLD_TIMING: HoldTiming = {
   holdThreshold: 1300,
-  tickInterval: 500,
+  stepInterval: 500,
   holdLimit: 6000,
 };
 
@@ -72,8 +72,8 @@ type ButtonState =
   | {
       readonly kind: 'holding';
       readonly pressedAt: number;
-      ticks: number;
-      readonly tickTimer: NodeJS.Timeout;
+      steps: number;
+      readonly stepTimer: NodeJS.Timeout;
       readonly limitTimer: NodeJS.Timeout;
     }
   // the hold ended here, so the release the bridge may still send is not news
@@ -83,8 +83,8 @@ type ButtonState =
 export class HoldDetector {
   readonly #emit: (event: HoldEvent) => void;
   readonly #timing: HoldTiming;
-  // ticks fall at the threshold and every interval after it, while still short of the limit
-  readonly #mostTicks: number;
+  // steps fall at the threshold and every interval after it, while still short of the limit
+  readonly #mostSteps: number;
   readonly #states = new Map<string, ButtonState>();
   readonly #lastUpdated = new Map<string, number>();
 
@@ -92,7 +92,7 @@ export class HoldDetector {
   constructor(emit: (event: HoldEvent) => void, timing: HoldTiming = DEFAULT_HOLD_TIMING) {
     this.#emit = emit;
     this.#timing = timing;
-    this.#mostTicks = Math.ceil((timing.holdLimit - timing.holdThreshold) / timing.tickInterval);
+    this.#mostSteps = Math.ceil((timing.holdLimit - timing.holdThreshold) / timing.stepInterval);
   }
 
   /** Takes the reports of one message from the bridge, which may hold several, in any order. */
@@ -130,32 +130,32 @@ export class HoldDetector {
           type: 'released',
           button,
           ended: 'released',
-          ticks: state.ticks,
-          ticksUntilRelease: this.#ticksWithin(updated - state.pressedAt),
+          steps: state.steps,
+          stepsUntilRelease: this.#stepsWithin(updated - state.pressedAt),
         });
     }
   }
 
   #press(button: string, pressedAt: number) {
-    const { holdThreshold, tickInterval, holdLimit } = this.#timing;
+    const { holdThreshold, stepInterval, holdLimit } = this.#timing;
     const timer = setTimeout(() => {
       const holding = {
         kind: 'holding' as const,
         pressedAt,
-        ticks: 1,
-        tickTimer: setInterval(() => {
-          // a tick due at the same moment as the limit is the limit's
-          if (holding.ticks === this.#mostTicks) return;
-          holding.ticks += 1;
-          this.#emit({ type: 'held', button, tick: holding.ticks });
-        }, tickInterval),
+        steps: 1,
+        stepTimer: setInterval(() => {
+          // a step due at the same moment as the limit is the limit's
+          if (holding.steps === this.#mostSteps) return;
+          holding.steps += 1;
+          this.#emit({ type: 'held', button, step: holding.steps });
+        }, stepInterval),
         limitTimer: setTimeout(() => {
           this.#end(button, holding, 'limit');
         }, holdLimit - holdThreshold),
       };
       this.#states.set(button, holding);
       this.#emit({ type: 'holdStarted', button });
-      this.#emit({ type: 'held', button, tick: 1 });
+      this.#emit({ type: 'held', button, step: 1 });
     }, holdThreshold);
     this.#states.set(button, { kind: 'pressed', pressedAt, timer });
   }
@@ -168,22 +168,22 @@ export class HoldDetector {
         type: 'released',
         button,
         ended,
-        ticks: state.ticks,
-        ticksUntilRelease: state.ticks,
+        steps: state.steps,
+        stepsUntilRelease: state.steps,
       });
   }
 
-  #ticksWithin(heldFor: number) {
-    const { holdThreshold, tickInterval } = this.#timing;
+  #stepsWithin(heldFor: number) {
+    const { holdThreshold, stepInterval } = this.#timing;
     if (heldFor < holdThreshold) return 0;
-    return Math.min(Math.floor((heldFor - holdThreshold) / tickInterval) + 1, this.#mostTicks);
+    return Math.min(Math.floor((heldFor - holdThreshold) / stepInterval) + 1, this.#mostSteps);
   }
 }
 
 function clear(state: ButtonState) {
   if (state.kind === 'pressed') clearTimeout(state.timer);
   if (state.kind === 'holding') {
-    clearInterval(state.tickTimer);
+    clearInterval(state.stepTimer);
     clearTimeout(state.limitTimer);
   }
 }

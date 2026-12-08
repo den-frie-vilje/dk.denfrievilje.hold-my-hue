@@ -100,6 +100,6 @@ press, which is why the 12-second hold's release never arrived.
 - **A hold ends at the release, or 6 s after the press arrived,** whichever comes first, so a
   ramp never waits on a release the switch will not send. A release that arrives after the app
   ended the hold is ignored.
-- **Each hold reports how many ticks fit between the press and the release by the bridge's times,**
-  so a value ramped per tick can be put where it stood when the button was let go, even when the
+- **Each hold reports how many steps fit between the press and the release by the bridge's times,**
+  so a value ramped per step can be put where it stood when the button was let go, even when the
   release arrived a second late.

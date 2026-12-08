@@ -24,8 +24,8 @@ whose main purpose needs it.
 
 ## A hold drives Flows two ways, and the second can be removed (2026-12-08)
 
-- **Flow cards** for a press, the start of a hold, each tick of a hold and its end. A Flow pairs the
-  tick with Homey's own relative cards, such as setting a speaker's volume relative to its current
+- **Flow cards** for a press, the start of a hold, each step of a hold and its end. A Flow pairs the
+  step with Homey's own relative cards, such as setting a speaker's volume relative to its current
   value. This needs no permission.
 - **Binding a device's value to a hold,** an action that ramps another device's capability, such as
   a speaker's volume, while the button is held, and puts it where it stood at the release. This
@@ -43,7 +43,7 @@ for one that does not is still to be decided.
 ## Holds are timed on Homey's clock, with the bridge's times for the end (2026-12-08)
 
 The bridge sends only presses and releases, at most one message a second. A hold starts 1.3 s
-after a press arrives without its release, ticks at an interval set per switch, and ends at the
+after a press arrives without its release, takes a step at an interval set per switch, and ends at the
 release or 6 s after the press, before the 7 s at which the switch stops reporting the release.
 Missed events are not asked for after a reconnect. The measurements behind this are in
 [docs/protocol.md](docs/protocol.md).

@@ -17,12 +17,12 @@ const release = (button: string, updated: number): Report => [button, 'short_rel
 
 const describeEvent = (event: HoldEvent) =>
   event.type === 'held'
-    ? `held ${event.button} ${event.tick}`
+    ? `held ${event.button} ${event.step}`
     : event.type === 'released'
-      ? `released ${event.button} ${event.ended} ${event.ticks}/${event.ticksUntilRelease}`
+      ? `released ${event.button} ${event.ended} ${event.steps}/${event.stepsUntilRelease}`
       : `${event.type} ${event.button}`;
 
-// node's mock clock leaves a timer that another timer sets within one tick for the next tick
+// node's mock clock leaves a timer that another timer sets within one step for the next step
 const advanceTo = (time: number) => {
   while (Date.now() < time) mock.timers.tick(Math.min(10, time - Date.now()));
 };
@@ -70,7 +70,7 @@ describe('HoldDetector', () => {
     assert.deepEqual(heard, ['0 pressed topLeft']);
   });
 
-  it('ticks through a 3.66 s hold and ends it at the release', () => {
+  it('steps through a 3.66 s hold and ends it at the release', () => {
     const heard = replay(
       [
         [0, press('topLeft', 0)],
@@ -89,7 +89,7 @@ describe('HoldDetector', () => {
     ]);
   });
 
-  it('counts the ticks up to the release by the bridge, when the release arrives late', () => {
+  it('counts the steps up to the release by the bridge, when the release arrives late', () => {
     // released at 2.4 s by the bridge, but the message came a second later
     const heard = replay(
       [
