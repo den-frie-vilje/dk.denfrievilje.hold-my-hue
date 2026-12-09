@@ -31,11 +31,17 @@ WHITE_OVER_WALL = 1.25
 WALL_GRAIN = 3.6  # the spread of the wall's pixel values in a flat patch, measured
 # the renders' denoiser leaves scattered alpha up to 10 of 255 far from any shadow; up to this is empty
 ALPHA_FLOOR = 12
+# how much of the rendered shadow on the wall is kept
+SHADOW = 0.5
 
 
 def clean(render: Image.Image) -> Image.Image:
-    """The render with its stray near-transparent pixels made transparent, cut to what remains."""
+    """The render with its stray near-transparent pixels made transparent and its shadow toned down,
+    cut to what remains."""
     alpha = render.getchannel('A').point(lambda value: 0 if value <= ALPHA_FLOOR else value)
+    # the switch is opaque, its antialiased edge one pixel round it; all else is its shadow
+    switch = alpha.point(lambda value: 255 if value > 250 else 0).filter(ImageFilter.MaxFilter(3))
+    alpha = Image.composite(alpha, alpha.point(lambda value: round(value * SHADOW)), switch)
     render.putalpha(alpha)
     return render.crop(alpha.getbbox())
 
