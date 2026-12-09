@@ -4,8 +4,9 @@
     .venv/bin/python tools/icons.py
 
 Writes assets/icon.svg and drivers/switch/assets/icon.svg, art/build/icons-preview.png, which shows
-both icons as Homey does: white on the brand colour, and the colour on white, large and small, and
-art/build/preview.html, the same in a browser with the store images. Rasterising uses macOS `sips`.
+both icons as Homey does, large and small: the app icon white on the brand colour and the colour on
+white, the driver icon black on white and white on dark, as in dark mode; and art/build/preview.html,
+the same in a browser with the store images. Rasterising uses macOS `sips`.
 
 Both icons draw Smartkontakten.dk's FUGA switch. The frame is LK FUGA's slim one: 50 mm around a
 45 mm insert (Schneider Electric datasheet AAK580D6810, LK leaflet 019D759022), so the keys are 0.9
@@ -34,6 +35,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'art' / 'sources'
 BUILD = ROOT / 'art' / 'build'
 BRAND = (0x5F, 0x75, 0x63, 255)  # a deep, dusty green; white on it is 5.0:1
+WHITE, BLACK, DARK = (255, 255, 255, 255), (0, 0, 0, 255), (24, 24, 24, 255)
+# each icon's colours as Homey shows it, foreground on background: the app icon on the brand colour,
+# the driver icon black, or white in dark mode
+COLOURS = [[(WHITE, BRAND), (BRAND, WHITE)], [(BLACK, WHITE), (WHITE, DARK)]]
 CANVAS = 960
 
 # Athom's handmade icons draw a 40 px outline and 20 px detail lines (measured on their 960 canvas
@@ -240,11 +245,10 @@ def preview(icons: list[Path]) -> None:
         out.paste(Image.new('RGBA', (size, size), foreground), (0, 0), mask)
         return out
 
-    white = (255, 255, 255, 255)
     sheet = Image.new('RGBA', (1040, 560), (244, 242, 238, 255))
-    for column, icon in enumerate(icons):
+    for column, (icon, colours) in enumerate(zip(icons, COLOURS)):
         x = 20 + column * 520
-        for row, (foreground, background) in enumerate([(white, BRAND), (BRAND, white)]):
+        for row, (foreground, background) in enumerate(colours):
             y = 20 + row * 260
             sheet.paste(tile(icon, 240, foreground, background), (x, y))
             sheet.paste(tile(icon, 64, foreground, background), (x + 260, y))
@@ -264,19 +268,25 @@ def preview_page(icons: list[Path]) -> None:
             .replace(f' width="{CANVAS}" height="{CANVAS}"', '')
         )
 
-    def tiles(icon: Path) -> str:
+    def css(colour: tuple) -> str:
+        return '#{:02X}{:02X}{:02X}'.format(*colour[:3])
+
+    def tiles(icon: Path, colours) -> str:
         return ''.join(
-            f'<div class="tile" style="width:{size}px;height:{size}px;color:{fg};background:{bg}">'
-            f'{inline(icon)}</div>'
-            for fg, bg in (('#fff', brand), (brand, '#fff'))
+            f'<div class="tile" style="width:{size}px;height:{size}px;color:{css(fg)};'
+            f'background:{css(bg)}">{inline(icon)}</div>'
+            for fg, bg in colours
             for size in (240, 64, 32)
         )
 
     sources = ROOT / 'art' / 'sources' / 'generated'
     generated = ''.join(
         f'<img src="../sources/generated/{path.relative_to(sources).as_posix()}" width="300">'
-        for path in [*sorted((sources / 'earlier').glob('*.png')), sources / 'switch-product.png',
-                     sources / 'living-room.png']
+        for path in [
+            *sorted((sources / 'earlier').glob('*.png')),
+            sources / 'switch-product.png',
+            sources / 'living-room.png',
+        ]
     )
     (
         BUILD / 'preview.html'
@@ -288,9 +298,9 @@ h2{{font-size:15px;margin:32px 0 8px}} .row{{display:flex;flex-wrap:wrap;gap:16p
 img{{max-width:100%;border-radius:8px;display:block}}
 .cut{{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px}}
 </style>
-<p>The icons as Homey shows them: white on the brand colour ({brand}), and the colour on white, at 240, 64 and 32 px.</p>
-<h2>App icon</h2><div class="row">{tiles(icons[0])}</div>
-<h2>Driver icon</h2><div class="row">{tiles(icons[1])}</div>
+<p>The icons as Homey shows them, at 240, 64 and 32 px.</p>
+<h2>App icon: white on the brand colour ({brand}), and the colour on white</h2><div class="row">{tiles(icons[0], COLOURS[0])}</div>
+<h2>Driver icon: black, and white in dark mode</h2><div class="row">{tiles(icons[1], COLOURS[1])}</div>
 <h2>App image</h2><img src="../../assets/images/xlarge.jpg" width="1000">
 <h2>Its parts: the generated room, and the switch rendered from the front</h2>
 <div class="row"><img src="../sources/generated/living-room.png" width="600"><img class="cut" src="switch-wall.png" width="400"></div>
