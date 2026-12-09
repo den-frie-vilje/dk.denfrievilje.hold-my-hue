@@ -87,8 +87,10 @@ classes under `drivers/switch` connect the detector to Homey's Flow cards.
 development machine, and `record` logs the event stream with arrival times. `tools/icons.py` draws
 both icons in the switch's measured proportions, with Lucide's thermometer and volume icons (ISC,
 their notice travels inside the app icon) and the outline of Homey's own four-button controller
-icon. `tools/images.py` cuts the store images from `art/sources/generated`, made with Figma's image
-model. `tools/translations.py` exports the texts for translation and applies them back.
+icon. `tools/render_switch.py` renders the switch in Blender from its measurements, and
+`tools/images.py` makes the store images from those renders, setting one into a room made with
+Figma's image model (`art/sources/generated`). `tools/translations.py` exports the texts for
+translation and applies them back.
 
 [docs/protocol.md](docs/protocol.md) is the protocol reference and what was measured on a real
 bridge, [docs/prior-work.md](docs/prior-work.md) surveys how other platforms handle holds, and
@@ -102,3 +104,5 @@ Philips Hue, Hue and Friends of Hue are trademarks of Signify, and LK and FUGA a
 Schneider Electric. This is an independent app, not affiliated with Signify or Schneider Electric,
 nor made or endorsed by either, and it reaches the bridge over the local network only. The switch in
 its icons and images is redrawn and rendered from its measurements, not taken from their pictures.
+The fan and the speaker printed on its keys in the store images are Lauritz Knudsen's own symbols,
+Schneider Electric's artwork, and are not covered by this licence ([art/sources/lk](art/sources/lk)).

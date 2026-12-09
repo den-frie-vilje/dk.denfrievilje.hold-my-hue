@@ -272,6 +272,12 @@ def preview_page(icons: list[Path]) -> None:
             for size in (240, 64, 32)
         )
 
+    sources = ROOT / 'art' / 'sources' / 'generated'
+    generated = ''.join(
+        f'<img src="../sources/generated/{path.relative_to(sources).as_posix()}" width="300">'
+        for path in [*sorted((sources / 'earlier').glob('*.png')), sources / 'switch-product.png',
+                     sources / 'living-room.png']
+    )
     (
         BUILD / 'preview.html'
     ).write_text(f"""<!doctype html><meta charset="utf-8"><title>Hold my Hue art</title>
@@ -280,12 +286,20 @@ body{{margin:0;padding:32px;background:#f4f2ee;color:#1f1d1a;font:15px/1.5 syste
 h2{{font-size:15px;margin:32px 0 8px}} .row{{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}}
 .tile{{display:flex;border-radius:12px;overflow:hidden}} .tile svg{{width:100%;height:100%}}
 img{{max-width:100%;border-radius:8px;display:block}}
+.cut{{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px}}
 </style>
 <p>The icons as Homey shows them: white on the brand colour ({brand}), and the colour on white, at 240, 64 and 32 px.</p>
 <h2>App icon</h2><div class="row">{tiles(icons[0])}</div>
 <h2>Driver icon</h2><div class="row">{tiles(icons[1])}</div>
 <h2>App image</h2><img src="../../assets/images/xlarge.jpg" width="1000">
+<h2>Its parts: the generated room, and the switch rendered from the front</h2>
+<div class="row"><img src="../sources/generated/living-room.png" width="600"><img class="cut" src="switch-wall.png" width="400"></div>
 <h2>Driver image</h2><img src="../../drivers/switch/assets/images/xlarge.jpg" width="500">
+<h2>Its part: the switch rendered face on</h2>
+<img class="cut" src="switch-product.png" width="500">
+<h2>Every image from Figma's image model, oldest first</h2>
+<p>The room in use is the last one; the switches were replaced by the Blender renders.</p>
+<div class="row">{generated}</div>
 """)
 
 

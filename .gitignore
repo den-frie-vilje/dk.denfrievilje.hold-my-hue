@@ -14,5 +14,6 @@ drivers/*/pair/
 .translations/
 # written by tools/icons.py and tools/images.py
 art/build/
-# the Python environment for tools/icons.py and tools/images.py
+# the Python environment for tools/icons.py and tools/images.py, and its bytecode
 .venv/
+__pycache__/
