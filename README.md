@@ -70,7 +70,7 @@ npm install
 npm run check       # typecheck, lint, formatting and tests, as before a commit
 npm test            # node:test, with presses recorded from a real switch
 npx homey app validate --level publish
-npx homey app run   # on the Homey selected with `npx homey select`
+npx homey app run --remote   # on the Homey selected with `npx homey select`, not in Docker
 ```
 
 Formatting is Prettier's and linting ESLint's, set up as in Samsung TV Local and Athom's own Homey
