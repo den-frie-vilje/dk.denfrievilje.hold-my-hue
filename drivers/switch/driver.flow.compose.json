@@ -50,7 +50,7 @@
       "args": [
         {
           "name": "button",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Button",
             "nl": "Knop",
@@ -66,114 +66,55 @@
             "ko": "버튼",
             "ar": "الزر"
           },
-          "values": [
-            {
-              "id": "top_left",
-              "title": {
-                "en": "Top left",
-                "nl": "Linksboven",
-                "de": "Oben links",
-                "fr": "En haut à gauche",
-                "it": "In alto a sinistra",
-                "sv": "Uppe till vänster",
-                "no": "Øverst til venstre",
-                "es": "Arriba a la izquierda",
-                "da": "Øverst til venstre",
-                "ru": "Вверху слева",
-                "pl": "Górny lewy",
-                "ko": "왼쪽 위",
-                "ar": "أعلى اليسار"
-              }
-            },
-            {
-              "id": "bottom_left",
-              "title": {
-                "en": "Bottom left",
-                "nl": "Linksonder",
-                "de": "Unten links",
-                "fr": "En bas à gauche",
-                "it": "In basso a sinistra",
-                "sv": "Nere till vänster",
-                "no": "Nederst til venstre",
-                "es": "Abajo a la izquierda",
-                "da": "Nederst til venstre",
-                "ru": "Внизу слева",
-                "pl": "Dolny lewy",
-                "ko": "왼쪽 아래",
-                "ar": "أسفل اليسار"
-              }
-            },
-            {
-              "id": "top_right",
-              "title": {
-                "en": "Top right",
-                "nl": "Rechtsboven",
-                "de": "Oben rechts",
-                "fr": "En haut à droite",
-                "it": "In alto a destra",
-                "sv": "Uppe till höger",
-                "no": "Øverst til høyre",
-                "es": "Arriba a la derecha",
-                "da": "Øverst til højre",
-                "ru": "Вверху справа",
-                "pl": "Górny prawy",
-                "ko": "오른쪽 위",
-                "ar": "أعلى اليمين"
-              }
-            },
-            {
-              "id": "bottom_right",
-              "title": {
-                "en": "Bottom right",
-                "nl": "Rechtsonder",
-                "de": "Unten rechts",
-                "fr": "En bas à droite",
-                "it": "In basso a destra",
-                "sv": "Nere till höger",
-                "no": "Nederst til høyre",
-                "es": "Abajo a la derecha",
-                "da": "Nederst til højre",
-                "ru": "Внизу справа",
-                "pl": "Dolny prawy",
-                "ko": "오른쪽 아래",
-                "ar": "أسفل اليمين"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Button 1",
+            "nl": "Knop 1",
+            "de": "Taste 1",
+            "fr": "Bouton 1",
+            "it": "Pulsante 1",
+            "sv": "Knapp 1",
+            "no": "Knapp 1",
+            "es": "Botón 1",
+            "da": "Knap 1",
+            "ru": "Кнопка 1",
+            "pl": "Przycisk 1",
+            "ko": "버튼 1",
+            "ar": "الزر 1"
+          }
         }
       ]
     },
     {
       "id": "hold_started",
       "title": {
-        "en": "A button is being held...",
-        "nl": "Een knop wordt ingedrukt gehouden...",
-        "de": "Eine Taste wird gedrückt gehalten...",
-        "fr": "Un bouton est maintenu enfoncé...",
-        "it": "Un pulsante viene tenuto premuto...",
-        "sv": "En knapp hålls intryckt...",
-        "no": "En knapp holdes inne...",
-        "es": "Se mantiene pulsado un botón...",
-        "da": "En knap holdes nede...",
-        "ru": "Кнопка удерживается...",
-        "pl": "Przycisk jest przytrzymywany...",
-        "ko": "버튼을 길게 누르고 있으면...",
-        "ar": "يُضغط مطولًا على زر..."
+        "en": "A button starts being held...",
+        "nl": "Een knop wordt lang ingedrukt...",
+        "de": "Eine Taste wird lang gedrückt...",
+        "fr": "Appui long sur un bouton...",
+        "it": "Pressione prolungata di un pulsante...",
+        "sv": "En knapp börjar hållas intryckt...",
+        "no": "En knapp begynner å holdes inne...",
+        "es": "Se empieza a mantener pulsado un botón...",
+        "da": "En knap begynder at blive holdt nede...",
+        "ru": "Начато удержание кнопки...",
+        "pl": "Rozpoczęto przytrzymywanie przycisku...",
+        "ko": "버튼을 길게 누르기 시작하면...",
+        "ar": "بدء الضغط المطول على زر..."
       },
       "titleFormatted": {
-        "en": "[[button]] is being held",
-        "nl": "[[button]] wordt ingedrukt gehouden",
-        "de": "[[button]] wird gedrückt gehalten",
-        "fr": "[[button]] est maintenu enfoncé",
-        "it": "[[button]] viene tenuto premuto",
-        "sv": "[[button]] hålls intryckt",
-        "no": "[[button]] holdes inne",
-        "es": "Se mantiene pulsado [[button]]",
-        "da": "[[button]] holdes nede",
-        "ru": "Кнопка [[button]] удерживается",
-        "pl": "Przycisk [[button]] jest przytrzymywany",
-        "ko": "[[button]] 버튼을 길게 누르고 있으면",
-        "ar": "يُضغط مطولًا على [[button]]"
+        "en": "[[button]] starts being held",
+        "nl": "[[button]] wordt lang ingedrukt",
+        "de": "[[button]] wird lang gedrückt",
+        "fr": "Appui long sur [[button]]",
+        "it": "Pressione prolungata di [[button]]",
+        "sv": "[[button]] börjar hållas intryckt",
+        "no": "[[button]] begynner å holdes inne",
+        "es": "Se empieza a mantener pulsado [[button]]",
+        "da": "[[button]] begynder at blive holdt nede",
+        "ru": "Начато удержание кнопки [[button]]",
+        "pl": "Rozpoczęto przytrzymywanie przycisku [[button]]",
+        "ko": "[[button]] 버튼을 길게 누르기 시작하면",
+        "ar": "بدء الضغط المطول على [[button]]"
       },
       "hint": {
         "en": "Runs once, when the button has been held down for 1.3 seconds.",
@@ -193,7 +134,7 @@
       "args": [
         {
           "name": "button",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Button",
             "nl": "Knop",
@@ -209,114 +150,55 @@
             "ko": "버튼",
             "ar": "الزر"
           },
-          "values": [
-            {
-              "id": "top_left",
-              "title": {
-                "en": "Top left",
-                "nl": "Linksboven",
-                "de": "Oben links",
-                "fr": "En haut à gauche",
-                "it": "In alto a sinistra",
-                "sv": "Uppe till vänster",
-                "no": "Øverst til venstre",
-                "es": "Arriba a la izquierda",
-                "da": "Øverst til venstre",
-                "ru": "Вверху слева",
-                "pl": "Górny lewy",
-                "ko": "왼쪽 위",
-                "ar": "أعلى اليسار"
-              }
-            },
-            {
-              "id": "bottom_left",
-              "title": {
-                "en": "Bottom left",
-                "nl": "Linksonder",
-                "de": "Unten links",
-                "fr": "En bas à gauche",
-                "it": "In basso a sinistra",
-                "sv": "Nere till vänster",
-                "no": "Nederst til venstre",
-                "es": "Abajo a la izquierda",
-                "da": "Nederst til venstre",
-                "ru": "Внизу слева",
-                "pl": "Dolny lewy",
-                "ko": "왼쪽 아래",
-                "ar": "أسفل اليسار"
-              }
-            },
-            {
-              "id": "top_right",
-              "title": {
-                "en": "Top right",
-                "nl": "Rechtsboven",
-                "de": "Oben rechts",
-                "fr": "En haut à droite",
-                "it": "In alto a destra",
-                "sv": "Uppe till höger",
-                "no": "Øverst til høyre",
-                "es": "Arriba a la derecha",
-                "da": "Øverst til højre",
-                "ru": "Вверху справа",
-                "pl": "Górny prawy",
-                "ko": "오른쪽 위",
-                "ar": "أعلى اليمين"
-              }
-            },
-            {
-              "id": "bottom_right",
-              "title": {
-                "en": "Bottom right",
-                "nl": "Rechtsonder",
-                "de": "Unten rechts",
-                "fr": "En bas à droite",
-                "it": "In basso a destra",
-                "sv": "Nere till höger",
-                "no": "Nederst til høyre",
-                "es": "Abajo a la derecha",
-                "da": "Nederst til højre",
-                "ru": "Внизу справа",
-                "pl": "Dolny prawy",
-                "ko": "오른쪽 아래",
-                "ar": "أسفل اليمين"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Button 1",
+            "nl": "Knop 1",
+            "de": "Taste 1",
+            "fr": "Bouton 1",
+            "it": "Pulsante 1",
+            "sv": "Knapp 1",
+            "no": "Knapp 1",
+            "es": "Botón 1",
+            "da": "Knap 1",
+            "ru": "Кнопка 1",
+            "pl": "Przycisk 1",
+            "ko": "버튼 1",
+            "ar": "الزر 1"
+          }
         }
       ]
     },
     {
       "id": "held",
       "title": {
-        "en": "A button is still being held...",
-        "nl": "Een knop wordt nog steeds ingedrukt gehouden...",
-        "de": "Eine Taste wird weiterhin gedrückt gehalten...",
-        "fr": "Un bouton est toujours maintenu enfoncé...",
-        "it": "Un pulsante è ancora tenuto premuto...",
-        "sv": "En knapp hålls fortfarande intryckt...",
-        "no": "En knapp holdes fortsatt inne...",
-        "es": "Se sigue manteniendo pulsado un botón...",
-        "da": "En knap holdes stadig nede...",
-        "ru": "Кнопка по-прежнему удерживается...",
-        "pl": "Przycisk jest nadal przytrzymywany...",
-        "ko": "버튼을 계속 누르고 있으면...",
-        "ar": "لا يزال الضغط مستمرًا على زر..."
+        "en": "While a button is held down...",
+        "nl": "Zolang een knop ingedrukt wordt gehouden...",
+        "de": "Solange eine Taste gedrückt gehalten wird...",
+        "fr": "Tant qu'un bouton est maintenu enfoncé...",
+        "it": "Finché un pulsante è tenuto premuto...",
+        "sv": "Medan en knapp hålls intryckt...",
+        "no": "Mens en knapp holdes inne...",
+        "es": "Mientras se mantiene pulsado un botón...",
+        "da": "Mens en knap holdes nede...",
+        "ru": "Пока удерживается кнопка...",
+        "pl": "Gdy przycisk jest przytrzymywany...",
+        "ko": "버튼을 누르고 있는 동안...",
+        "ar": "أثناء الضغط المطول على زر..."
       },
       "titleFormatted": {
-        "en": "[[button]] is still being held",
-        "nl": "[[button]] wordt nog steeds ingedrukt gehouden",
-        "de": "[[button]] wird weiterhin gedrückt gehalten",
-        "fr": "[[button]] est toujours maintenu enfoncé",
-        "it": "[[button]] è ancora tenuto premuto",
-        "sv": "[[button]] hålls fortfarande intryckt",
-        "no": "[[button]] holdes fortsatt inne",
-        "es": "Se sigue manteniendo pulsado [[button]]",
-        "da": "[[button]] holdes stadig nede",
-        "ru": "Кнопка [[button]] по-прежнему удерживается",
-        "pl": "Przycisk [[button]] jest nadal przytrzymywany",
-        "ko": "[[button]] 버튼을 계속 누르고 있으면",
-        "ar": "لا يزال الضغط مستمرًا على [[button]]"
+        "en": "While [[button]] is held down",
+        "nl": "Zolang [[button]] ingedrukt wordt gehouden",
+        "de": "Solange [[button]] gedrückt gehalten wird",
+        "fr": "Tant que [[button]] est maintenu enfoncé",
+        "it": "Finché [[button]] è tenuto premuto",
+        "sv": "Medan [[button]] hålls intryckt",
+        "no": "Mens [[button]] holdes inne",
+        "es": "Mientras se mantiene pulsado [[button]]",
+        "da": "Mens [[button]] holdes nede",
+        "ru": "Пока удерживается кнопка [[button]]",
+        "pl": "Gdy przycisk [[button]] jest przytrzymywany",
+        "ko": "[[button]] 버튼을 누르고 있는 동안",
+        "ar": "أثناء الضغط المطول على [[button]]"
       },
       "hint": {
         "en": "Runs when the hold starts and again at every step while the button is held, for up to 6 seconds. Use it with a relative card, such as Set relative volume. Set the time between steps in the switch's settings.",
@@ -336,7 +218,7 @@
       "args": [
         {
           "name": "button",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Button",
             "nl": "Knop",
@@ -352,80 +234,21 @@
             "ko": "버튼",
             "ar": "الزر"
           },
-          "values": [
-            {
-              "id": "top_left",
-              "title": {
-                "en": "Top left",
-                "nl": "Linksboven",
-                "de": "Oben links",
-                "fr": "En haut à gauche",
-                "it": "In alto a sinistra",
-                "sv": "Uppe till vänster",
-                "no": "Øverst til venstre",
-                "es": "Arriba a la izquierda",
-                "da": "Øverst til venstre",
-                "ru": "Вверху слева",
-                "pl": "Górny lewy",
-                "ko": "왼쪽 위",
-                "ar": "أعلى اليسار"
-              }
-            },
-            {
-              "id": "bottom_left",
-              "title": {
-                "en": "Bottom left",
-                "nl": "Linksonder",
-                "de": "Unten links",
-                "fr": "En bas à gauche",
-                "it": "In basso a sinistra",
-                "sv": "Nere till vänster",
-                "no": "Nederst til venstre",
-                "es": "Abajo a la izquierda",
-                "da": "Nederst til venstre",
-                "ru": "Внизу слева",
-                "pl": "Dolny lewy",
-                "ko": "왼쪽 아래",
-                "ar": "أسفل اليسار"
-              }
-            },
-            {
-              "id": "top_right",
-              "title": {
-                "en": "Top right",
-                "nl": "Rechtsboven",
-                "de": "Oben rechts",
-                "fr": "En haut à droite",
-                "it": "In alto a destra",
-                "sv": "Uppe till höger",
-                "no": "Øverst til høyre",
-                "es": "Arriba a la derecha",
-                "da": "Øverst til højre",
-                "ru": "Вверху справа",
-                "pl": "Górny prawy",
-                "ko": "오른쪽 위",
-                "ar": "أعلى اليمين"
-              }
-            },
-            {
-              "id": "bottom_right",
-              "title": {
-                "en": "Bottom right",
-                "nl": "Rechtsonder",
-                "de": "Unten rechts",
-                "fr": "En bas à droite",
-                "it": "In basso a destra",
-                "sv": "Nere till höger",
-                "no": "Nederst til høyre",
-                "es": "Abajo a la derecha",
-                "da": "Nederst til højre",
-                "ru": "Внизу справа",
-                "pl": "Dolny prawy",
-                "ko": "오른쪽 아래",
-                "ar": "أسفل اليمين"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Button 1",
+            "nl": "Knop 1",
+            "de": "Taste 1",
+            "fr": "Bouton 1",
+            "it": "Pulsante 1",
+            "sv": "Knapp 1",
+            "no": "Knapp 1",
+            "es": "Botón 1",
+            "da": "Knap 1",
+            "ru": "Кнопка 1",
+            "pl": "Przycisk 1",
+            "ko": "버튼 1",
+            "ar": "الزر 1"
+          }
         }
       ],
       "tokens": [
@@ -501,7 +324,7 @@
       "args": [
         {
           "name": "button",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Button",
             "nl": "Knop",
@@ -517,80 +340,21 @@
             "ko": "버튼",
             "ar": "الزر"
           },
-          "values": [
-            {
-              "id": "top_left",
-              "title": {
-                "en": "Top left",
-                "nl": "Linksboven",
-                "de": "Oben links",
-                "fr": "En haut à gauche",
-                "it": "In alto a sinistra",
-                "sv": "Uppe till vänster",
-                "no": "Øverst til venstre",
-                "es": "Arriba a la izquierda",
-                "da": "Øverst til venstre",
-                "ru": "Вверху слева",
-                "pl": "Górny lewy",
-                "ko": "왼쪽 위",
-                "ar": "أعلى اليسار"
-              }
-            },
-            {
-              "id": "bottom_left",
-              "title": {
-                "en": "Bottom left",
-                "nl": "Linksonder",
-                "de": "Unten links",
-                "fr": "En bas à gauche",
-                "it": "In basso a sinistra",
-                "sv": "Nere till vänster",
-                "no": "Nederst til venstre",
-                "es": "Abajo a la izquierda",
-                "da": "Nederst til venstre",
-                "ru": "Внизу слева",
-                "pl": "Dolny lewy",
-                "ko": "왼쪽 아래",
-                "ar": "أسفل اليسار"
-              }
-            },
-            {
-              "id": "top_right",
-              "title": {
-                "en": "Top right",
-                "nl": "Rechtsboven",
-                "de": "Oben rechts",
-                "fr": "En haut à droite",
-                "it": "In alto a destra",
-                "sv": "Uppe till höger",
-                "no": "Øverst til høyre",
-                "es": "Arriba a la derecha",
-                "da": "Øverst til højre",
-                "ru": "Вверху справа",
-                "pl": "Górny prawy",
-                "ko": "오른쪽 위",
-                "ar": "أعلى اليمين"
-              }
-            },
-            {
-              "id": "bottom_right",
-              "title": {
-                "en": "Bottom right",
-                "nl": "Rechtsonder",
-                "de": "Unten rechts",
-                "fr": "En bas à droite",
-                "it": "In basso a destra",
-                "sv": "Nere till höger",
-                "no": "Nederst til høyre",
-                "es": "Abajo a la derecha",
-                "da": "Nederst til højre",
-                "ru": "Внизу справа",
-                "pl": "Dolny prawy",
-                "ko": "오른쪽 아래",
-                "ar": "أسفل اليمين"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Button 1",
+            "nl": "Knop 1",
+            "de": "Taste 1",
+            "fr": "Bouton 1",
+            "it": "Pulsante 1",
+            "sv": "Knapp 1",
+            "no": "Knapp 1",
+            "es": "Botón 1",
+            "da": "Knap 1",
+            "ru": "Кнопка 1",
+            "pl": "Przycisk 1",
+            "ko": "버튼 1",
+            "ar": "الزر 1"
+          }
         }
       ]
     }
@@ -629,24 +393,24 @@
         "ar": "أثناء الضغط المطول على [[button]]، تغيير [[target]] بمقدار [[change]] لكل خطوة"
       },
       "hint": {
-        "en": "Start it from a Flow that runs when the button is being held. At every step the value changes by a share of its range, and when the button is let go it stays where it stood at that moment.",
-        "nl": "Start deze kaart vanuit een Flow die wordt uitgevoerd als de knop ingedrukt wordt gehouden. Bij elke stap verandert de waarde met een deel van haar bereik, en als de knop wordt losgelaten, blijft ze staan waar ze op dat moment stond.",
-        "de": "Starten Sie die Karte aus einem Flow, der ausgeführt wird, wenn die Taste gedrückt gehalten wird. Bei jedem Schritt ändert sich der Wert um einen Anteil seines Bereichs, und wenn die Taste losgelassen wird, bleibt er dort, wo er in diesem Moment stand.",
-        "fr": "Lancez cette carte depuis un Flow qui se déclenche lorsque le bouton est maintenu enfoncé. À chaque pas, la valeur change d'une part de sa plage, et lorsque le bouton est relâché, elle reste là où elle se trouvait à ce moment.",
-        "it": "Avviala da un Flow che si attiva quando il pulsante viene tenuto premuto. A ogni passo il valore cambia di una parte del suo intervallo, e quando il pulsante viene rilasciato resta dove si trovava in quel momento.",
-        "sv": "Starta det från ett Flow som körs när knappen hålls intryckt. Vid varje steg ändras värdet med en del av sitt intervall, och när knappen släpps stannar det där det var i det ögonblicket.",
-        "no": "Start det fra en Flow som kjøres når knappen holdes inne. Ved hvert steg endres verdien med en andel av området sitt, og når knappen slippes, blir den stående der den var i det øyeblikket.",
-        "es": "Iníciala desde un Flow que se ejecute cuando se mantiene pulsado el botón. En cada paso, el valor cambia en una parte de su rango, y cuando se suelta el botón, se queda donde estaba en ese momento.",
-        "da": "Start det fra et Flow, der kører, når knappen holdes nede. Ved hvert trin ændres værdien med en andel af sit spænd, og når knappen slippes, bliver den, hvor den stod i det øjeblik.",
-        "ru": "Запускайте эту карточку из Flow, который срабатывает, когда кнопка удерживается. На каждом шаге значение меняется на долю своего диапазона, а когда кнопку отпускают, оно остается там, где было в этот момент.",
-        "pl": "Uruchom ją z Flow, który działa, gdy przycisk jest przytrzymywany. Przy każdym kroku wartość zmienia się o część swojego zakresu, a gdy przycisk zostanie zwolniony, pozostaje tam, gdzie była w tej chwili.",
-        "ko": "버튼을 길게 누르고 있으면 실행되는 Flow에서 시작하세요. 단계마다 값이 범위의 일정 비율만큼 바뀌고, 버튼에서 손을 떼면 그 순간의 값에 그대로 머물러요.",
-        "ar": "شغّل هذه البطاقة من Flow يعمل عندما يُضغط مطولًا على الزر. في كل خطوة تتغير القيمة بجزء من نطاقها، وعند تحرير الزر تبقى حيث كانت في تلك اللحظة."
+        "en": "Start it from a Flow that runs when the button starts being held. At every step the value changes by a share of its range, and when the button is let go it stays where it stood at that moment.",
+        "nl": "Start deze kaart vanuit een Flow die wordt uitgevoerd als de knop lang wordt ingedrukt. Bij elke stap verandert de waarde met een deel van haar bereik, en als de knop wordt losgelaten, blijft ze staan waar ze op dat moment stond.",
+        "de": "Starten Sie die Karte aus einem Flow, der ausgeführt wird, wenn die Taste lang gedrückt wird. Bei jedem Schritt ändert sich der Wert um einen Anteil seines Bereichs, und wenn die Taste losgelassen wird, bleibt er dort, wo er in diesem Moment stand.",
+        "fr": "Lancez cette carte depuis un Flow qui se déclenche lors d'un appui long sur le bouton. À chaque pas, la valeur change d'une part de sa plage, et lorsque le bouton est relâché, elle reste là où elle se trouvait à ce moment.",
+        "it": "Avviala da un Flow che si attiva alla pressione prolungata del pulsante. A ogni passo il valore cambia di una parte del suo intervallo, e quando il pulsante viene rilasciato resta dove si trovava in quel momento.",
+        "sv": "Starta det från ett Flow som körs när knappen börjar hållas intryckt. Vid varje steg ändras värdet med en del av sitt intervall, och när knappen släpps stannar det där det var i det ögonblicket.",
+        "no": "Start det fra en Flow som kjøres når knappen begynner å holdes inne. Ved hvert steg endres verdien med en andel av området sitt, og når knappen slippes, blir den stående der den var i det øyeblikket.",
+        "es": "Iníciala desde un Flow que se ejecute cuando se empieza a mantener pulsado el botón. En cada paso, el valor cambia en una parte de su rango, y cuando se suelta el botón, se queda donde estaba en ese momento.",
+        "da": "Start det fra et Flow, der kører, når knappen begynder at blive holdt nede. Ved hvert trin ændres værdien med en andel af sit spænd, og når knappen slippes, bliver den, hvor den stod i det øjeblik.",
+        "ru": "Запускайте эту карточку из Flow, который срабатывает, когда начато удержание кнопки. На каждом шаге значение меняется на долю своего диапазона, а когда кнопку отпускают, оно остается там, где было в этот момент.",
+        "pl": "Uruchom ją z Flow, który działa, gdy rozpoczęto przytrzymywanie przycisku. Przy każdym kroku wartość zmienia się o część swojego zakresu, a gdy przycisk zostanie zwolniony, pozostaje tam, gdzie była w tej chwili.",
+        "ko": "버튼을 길게 누르기 시작하면 실행되는 Flow에서 시작하세요. 단계마다 값이 범위의 일정 비율만큼 바뀌고, 버튼에서 손을 떼면 그 순간의 값에 그대로 머물러요.",
+        "ar": "شغّل هذه البطاقة من Flow يعمل عند بدء الضغط المطول على الزر. في كل خطوة تتغير القيمة بجزء من نطاقها، وعند تحرير الزر تبقى حيث كانت في تلك اللحظة."
       },
       "args": [
         {
           "name": "button",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Button",
             "nl": "Knop",
@@ -662,80 +426,21 @@
             "ko": "버튼",
             "ar": "الزر"
           },
-          "values": [
-            {
-              "id": "top_left",
-              "title": {
-                "en": "Top left",
-                "nl": "Linksboven",
-                "de": "Oben links",
-                "fr": "En haut à gauche",
-                "it": "In alto a sinistra",
-                "sv": "Uppe till vänster",
-                "no": "Øverst til venstre",
-                "es": "Arriba a la izquierda",
-                "da": "Øverst til venstre",
-                "ru": "Вверху слева",
-                "pl": "Górny lewy",
-                "ko": "왼쪽 위",
-                "ar": "أعلى اليسار"
-              }
-            },
-            {
-              "id": "bottom_left",
-              "title": {
-                "en": "Bottom left",
-                "nl": "Linksonder",
-                "de": "Unten links",
-                "fr": "En bas à gauche",
-                "it": "In basso a sinistra",
-                "sv": "Nere till vänster",
-                "no": "Nederst til venstre",
-                "es": "Abajo a la izquierda",
-                "da": "Nederst til venstre",
-                "ru": "Внизу слева",
-                "pl": "Dolny lewy",
-                "ko": "왼쪽 아래",
-                "ar": "أسفل اليسار"
-              }
-            },
-            {
-              "id": "top_right",
-              "title": {
-                "en": "Top right",
-                "nl": "Rechtsboven",
-                "de": "Oben rechts",
-                "fr": "En haut à droite",
-                "it": "In alto a destra",
-                "sv": "Uppe till höger",
-                "no": "Øverst til høyre",
-                "es": "Arriba a la derecha",
-                "da": "Øverst til højre",
-                "ru": "Вверху справа",
-                "pl": "Górny prawy",
-                "ko": "오른쪽 위",
-                "ar": "أعلى اليمين"
-              }
-            },
-            {
-              "id": "bottom_right",
-              "title": {
-                "en": "Bottom right",
-                "nl": "Rechtsonder",
-                "de": "Unten rechts",
-                "fr": "En bas à droite",
-                "it": "In basso a destra",
-                "sv": "Nere till höger",
-                "no": "Nederst til høyre",
-                "es": "Abajo a la derecha",
-                "da": "Nederst til højre",
-                "ru": "Внизу справа",
-                "pl": "Dolny prawy",
-                "ko": "오른쪽 아래",
-                "ar": "أسفل اليمين"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Button 1",
+            "nl": "Knop 1",
+            "de": "Taste 1",
+            "fr": "Bouton 1",
+            "it": "Pulsante 1",
+            "sv": "Knapp 1",
+            "no": "Knapp 1",
+            "es": "Botón 1",
+            "da": "Knap 1",
+            "ru": "Кнопка 1",
+            "pl": "Przycisk 1",
+            "ko": "버튼 1",
+            "ar": "الزر 1"
+          }
         },
         {
           "name": "target",

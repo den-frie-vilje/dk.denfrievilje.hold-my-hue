@@ -7,9 +7,6 @@
     "none": "네트워크에서 Hue Bridge를 찾는 중…",
     "failed": "연결할 수 없어요: __message__"
   },
-  "buttons": {
-    "next": "다음"
-  },
   "device": {
     "connecting": "Hue Bridge에 연결하는 중…",
     "unreachable": "Hue Bridge에 연결할 수 없어요.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "Hue Bridge가 더 이상 Homey를 허용하지 않아요. 뒤로 돌아가서 중앙 버튼을 다시 누르세요."
+  },
+  "button": {
+    "default": "버튼 __number__"
   }
 }

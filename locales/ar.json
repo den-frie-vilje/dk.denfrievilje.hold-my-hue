@@ -7,9 +7,6 @@
     "none": "جارٍ البحث عن جسور Hue على الشبكة…",
     "failed": "تعذر الاتصال: __message__"
   },
-  "buttons": {
-    "next": "التالي"
-  },
   "device": {
     "connecting": "جارٍ الاتصال بـ Hue Bridge…",
     "unreachable": "يتعذر الوصول إلى Hue Bridge.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "لم يعد Hue Bridge يقبل Homey. ارجع واضغط على زر الربط فيه مرة أخرى."
+  },
+  "button": {
+    "default": "الزر __number__"
   }
 }

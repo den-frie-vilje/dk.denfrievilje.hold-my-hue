@@ -7,9 +7,6 @@
     "none": "Поиск мостов Hue в сети…",
     "failed": "Не удается подключиться: __message__"
   },
-  "buttons": {
-    "next": "Далее"
-  },
   "device": {
     "connecting": "Подключение к Hue Bridge…",
     "unreachable": "Hue Bridge недоступен.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "Hue Bridge больше не принимает Homey. Вернитесь назад и снова нажмите его кнопку связи."
+  },
+  "button": {
+    "default": "Кнопка __number__"
   }
 }

@@ -15,7 +15,9 @@
     "ar": "مفتاح Friends of Hue"
   },
   "class": "button",
-  "capabilities": [],
+  "capabilities": [
+    "measure_button"
+  ],
   "platforms": [
     "local"
   ],

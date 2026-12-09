@@ -10,36 +10,39 @@ Philips Hue app.
 
 ## What a switch gets
 
-Each switch gets four Flow triggers. Each has a button argument (top left, bottom left, top right,
-bottom right), so one Flow listens to one button.
+Each switch gets four Flow triggers. Each has a button argument, so one Flow listens to one button.
+The bridge numbers a switch's buttons 1 to 4, and which number sits where depends on the switch's
+model, so each switch's settings name its buttons, such as Top left; a button without a name is
+Button 1 to 4. To tell them apart, the switch's tile shows the number of the button last used, until
+5 seconds after it.
 
 | Trigger                           | Runs                                                                                   | Token                 |
 | --------------------------------- | -------------------------------------------------------------------------------------- | --------------------- |
 | _Button_ is pressed               | After a short press, about a second after it, once the bridge has reported the release | none                  |
-| _Button_ is being held            | Once, when the button has been held for 1.3 seconds                                    | none                  |
-| _Button_ is still being held      | When the hold starts, and again at every step while the button is held                 | Step, counting from 1 |
+| _Button_ starts being held        | Once, when the button has been held for 1.3 seconds                                    | none                  |
+| While _button_ is held down       | When the hold starts, and again at every step while the button is held                 | Step, counting from 1 |
 | _Button_ is released after a hold | When a held button is let go, or after 6 seconds                                       | none                  |
 
 The time between steps is a setting on each switch, half a second unless you change it.
 
 ## Turning things up and down
 
-A Flow pairs _is still being held_ with one of Homey's relative cards, which change a value from
+A Flow pairs _while button is held down_ with one of Homey's relative cards, which change a value from
 where it is:
 
-| When                            | Then                                      |
-| ------------------------------- | ----------------------------------------- |
-| Top left is pressed             | Play, on the speaker                      |
-| Top left is still being held    | Set relative volume, +3 %, on the speaker |
-| Bottom left is pressed          | Pause, on the speaker                     |
-| Bottom left is still being held | Set relative volume, −3 %, on the speaker |
+| When                           | Then                                      |
+| ------------------------------ | ----------------------------------------- |
+| Top left is pressed            | Play, on the speaker                      |
+| While top left is held down    | Set relative volume, +3 %, on the speaker |
+| Bottom left is pressed         | Pause, on the speaker                     |
+| While bottom left is held down | Set relative volume, −3 %, on the speaker |
 
 _Set relative dim-level_ does the same for a lamp on another system. At half a second between
 steps, a hold of the full 6 seconds takes ten steps.
 
 Some values have no relative card, such as a thermostat's target temperature. For those the switch
 has an action of its own, _While button is held, change value by change per step_. Start it from a
-Flow that runs when the button _is being held_, and choose the device's value and how much of its
+Flow that runs when the button _starts being held_, and choose the device's value and how much of its
 range a step changes it, up or down. The value follows each step and stays where it stood when the
 button was let go, by the bridge's own times, even when the release reaches Homey a second late.
 The action reads and sets other apps' devices through Homey's Web API, so the app asks for that

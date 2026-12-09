@@ -7,9 +7,6 @@
     "none": "Letar efter Hue Bridge-enheter i nätverket…",
     "failed": "Det går inte att ansluta: __message__"
   },
-  "buttons": {
-    "next": "Nästa"
-  },
   "device": {
     "connecting": "Ansluter till Hue Bridge…",
     "unreachable": "Det går inte att nå Hue Bridge.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "Hue Bridge accepterar inte längre Homey. Gå tillbaka och tryck på dess mittknapp igen."
+  },
+  "button": {
+    "default": "Knapp __number__"
   }
 }

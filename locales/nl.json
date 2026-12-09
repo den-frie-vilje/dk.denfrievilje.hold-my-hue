@@ -7,9 +7,6 @@
     "none": "Er wordt gezocht naar Hue Bridges op het netwerk…",
     "failed": "Kan geen verbinding maken: __message__"
   },
-  "buttons": {
-    "next": "Volgende"
-  },
   "device": {
     "connecting": "Verbinden met de Hue Bridge…",
     "unreachable": "De Hue Bridge is niet bereikbaar.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "De Hue Bridge accepteert Homey niet meer. Ga terug en druk nog een keer op de middelste knop van de Bridge."
+  },
+  "button": {
+    "default": "Knop __number__"
   }
 }

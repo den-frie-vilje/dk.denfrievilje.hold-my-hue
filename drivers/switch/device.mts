@@ -6,15 +6,6 @@ import type { HoldEvent } from '../../lib/HoldDetector.mts';
 import { rampValue } from '../../lib/ramp.mts';
 import type { SwitchStore } from './driver.mts';
 
-// the Flow cards' button values, by control id, as a four-button switch numbers its buttons
-// (docs/protocol.md)
-const BUTTONS: Readonly<Record<number, string>> = {
-  1: 'top_left',
-  2: 'bottom_left',
-  3: 'top_right',
-  4: 'bottom_right',
-};
-
 const CARDS: Readonly<Record<HoldEvent['type'], string>> = {
   pressed: 'pressed',
   holdStarted: 'hold_started',
@@ -22,8 +13,21 @@ const CARDS: Readonly<Record<HoldEvent['type'], string>> = {
   released: 'released',
 };
 
+// how long the tile shows the last button after its last event, in milliseconds
+const LAST_BUTTON_SHOWN = 5000;
+
 /** A value bound to a button's hold: where it goes at a number of steps. */
 type Ramp = (steps: number) => void;
+
+/**
+ * A button as the Flow cards offer it: its number on the switch, and the name the switch's settings
+ * give it. Which button has which number depends on the switch's model, so the names are the user's.
+ */
+export interface ButtonChoice {
+  /** The button's control id, as the bridge numbers it. */
+  readonly id: string;
+  readonly name: string;
+}
 
 /** Another device's capability, as the Flow card's autocomplete chose it. */
 export interface RampTargetChoice {
@@ -36,6 +40,8 @@ export default class SwitchDevice extends Homey.Device {
   #detector!: HoldDetector;
   #stopListening: (() => void) | undefined;
   readonly #ramps = new Map<string, Ramp>();
+  // clears the tile's last button a while after that button's last event
+  #lastButtonTimer: NodeJS.Timeout | undefined;
   /** Homey's error log, for a promise's catch. */
   private readonly logError = (error: unknown): void => {
     this.error(error);
@@ -44,6 +50,9 @@ export default class SwitchDevice extends Homey.Device {
   /** Starts hearing the switch's buttons through its bridge. */
   override async onInit(): Promise<void> {
     this.#detector = this.#newDetector();
+    // a switch paired before the tile showed the last button gets it now
+    if (!this.hasCapability('measure_button'))
+      this.addCapability('measure_button').catch(this.logError);
     // shortcut: the bridge and the button ids are fixed at pairing; a switch removed and added
     // again on the bridge may get new ids and then needs adding again in Homey; read them again
     // under Repair if that turns out to happen
@@ -66,12 +75,31 @@ export default class SwitchDevice extends Homey.Device {
       },
       reports: (reports) => {
         const own = reports.flatMap((report) => {
-          const button = BUTTONS[buttons[report.button] ?? 0];
-          return button === undefined ? [] : [{ ...report, button }];
+          const controlId = buttons[report.button];
+          return controlId === undefined ? [] : [{ ...report, button: String(controlId) }];
         });
         if (own.length > 0) this.#detector.receive(own);
       },
     });
+  }
+
+  /** The switch's buttons whose name contains the query, as the Flow cards offer them. */
+  buttonChoices(query: string): ButtonChoice[] {
+    const { buttons } = this.getStore() as SwitchStore;
+    const wanted = query.trim().toLowerCase();
+    return [...new Set(Object.values(buttons))]
+      .toSorted((a, b) => a - b)
+      .map((controlId) => {
+        const name = this.getSetting(`button_name_${controlId}`) as unknown;
+        return {
+          id: String(controlId),
+          name:
+            typeof name === 'string' && name.trim() !== ''
+              ? name.trim()
+              : this.homey.__('button.default', { number: controlId }),
+        };
+      })
+      .filter((choice) => choice.name.toLowerCase().includes(wanted));
   }
 
   /**
@@ -130,6 +158,19 @@ export default class SwitchDevice extends Homey.Device {
     this.#stopListening?.();
     this.#stopListening = undefined;
     this.#detector.close();
+    clearTimeout(this.#lastButtonTimer);
+  }
+
+  // the button's number on the tile, so the buttons can be told apart and named, until
+  // LAST_BUTTON_SHOWN after its last event
+  #showLastButton(button: string) {
+    const number = Number(button);
+    if (this.getCapabilityValue('measure_button') !== number)
+      this.setCapabilityValue('measure_button', number).catch(this.logError);
+    clearTimeout(this.#lastButtonTimer);
+    this.#lastButtonTimer = setTimeout(() => {
+      this.setCapabilityValue('measure_button', null).catch(this.logError);
+    }, LAST_BUTTON_SHOWN);
   }
 
   /** Stops hearing the switch once it is removed. */
@@ -140,6 +181,15 @@ export default class SwitchDevice extends Homey.Device {
   #newDetector() {
     return new HoldDetector(
       (event) => {
+        this.log(
+          event.button,
+          event.type,
+          event.type === 'held' ? event.step : '',
+          event.type === 'released'
+            ? `${event.ended} ${event.steps}/${event.stepsUntilRelease}`
+            : '',
+        );
+        this.#showLastButton(event.button);
         if (event.type === 'held') this.#ramps.get(event.button)?.(event.step);
         if (event.type === 'released') {
           this.#ramps.get(event.button)?.(event.stepsUntilRelease);

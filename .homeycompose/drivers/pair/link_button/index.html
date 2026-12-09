@@ -1,24 +1,132 @@
 <!-- The bridges Homey found, and the link button to press on each one it has no key for yet. Copied
-     into the driver by Homey compose. Styled with Homey's style library:
-     apps.developer.homey.app/advanced/custom-views/html-and-css-styling -->
+     into the driver by Homey compose. Styled with Homey's style library and its variables:
+     apps.developer.homey.app/advanced/custom-views/html-and-css-styling,
+     apps.developer.homey.app/the-basics/widgets/styling -->
 <style>
   .intro {
     margin: 0 0 var(--homey-su-2);
   }
   .bridge {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
     gap: var(--homey-su-2);
     padding: var(--homey-su-1) 0;
   }
+  .name {
+    flex: 1;
+  }
   .state {
-    color: var(--homey-color-text-light);
+    color: var(--homey-text-color-light);
   }
   .status {
     min-height: 20px;
     margin: var(--homey-su-1) 0 0;
     font-size: var(--homey-font-size-small);
-    color: var(--homey-color-text-light);
+    color: var(--homey-text-color-light);
+  }
+  /* each bridge's mark: a turning ring while Homey waits for its link button, then a check */
+  .mark {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mark.waiting {
+    color: var(--homey-text-color-light);
+    animation: turn 1s linear infinite;
+  }
+  .mark.linked {
+    color: var(--homey-color-success);
+  }
+  .mark.linked .tick {
+    stroke-dasharray: 12;
+    stroke-dashoffset: 12;
+    animation: draw 250ms ease-out forwards;
+  }
+  .mark.failed {
+    color: var(--homey-text-color-danger);
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  /* the bridge: its lines draw on once, then its link button presses and sends out rings until
+     every bridge has linked */
+  /* as large as the screen allows: by its width, and by its height, so that the drawing, the text
+     and the bridges fit a small phone without scrolling; the room round it grows with the screen */
+  .drawing {
+    display: block;
+    width: min(72vw, 44vh, 320px);
+    margin: clamp(8px, 5vh, 48px) auto;
+    color: var(--homey-text-color);
+  }
+  .drawing .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 800ms ease-out forwards;
+  }
+  .drawing .button {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      draw 600ms ease-out 300ms forwards,
+      press 2400ms ease-in-out 1100ms infinite;
+  }
+  .drawing .ripple {
+    stroke: var(--homey-color-highlight);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 2400ms ease-out 1100ms infinite;
+  }
+  .drawing .ripple.later {
+    animation-delay: 2300ms;
+  }
+  .drawing.linked .button {
+    animation: draw 600ms ease-out 300ms forwards;
+  }
+  .drawing.linked .ripple {
+    animation: none;
+  }
+  @keyframes press {
+    0%,
+    16%,
+    100% {
+      transform: translateY(0);
+    }
+    8% {
+      transform: translateY(12px);
+    }
+  }
+  @keyframes ripple {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mark.waiting,
+    .drawing .ripple {
+      animation: none;
+    }
+    .mark.linked .tick,
+    .drawing .draw {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
   }
 </style>
 
@@ -26,78 +134,160 @@
   <h1 class="homey-title" data-i18n="link.title"></h1>
 </header>
 
+<!-- the bridge, drawn by tools/icons.py -->
+<svg class="drawing" viewBox="0 0 960 740" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      class="draw"
+      pathLength="1"
+      d="M30.0,405.7 L30.3,395.3 L63.2,117.9 L65.1,109.0 L68.6,100.4 L73.6,91.9 L80.2,83.7 L88.2,75.9 L97.6,68.5 L108.2,61.6 L120.0,55.3 L132.9,49.6 L146.6,44.5 L161.2,40.1 L176.4,36.5 L192.1,33.7 L208.2,31.6 L224.6,30.4 L241.0,30.0 L719.0,30.0 L735.4,30.4 L751.8,31.6 L767.9,33.7 L783.6,36.5 L798.8,40.1 L813.4,44.5 L827.1,49.6 L840.0,55.3 L851.8,61.6 L862.4,68.5 L871.8,75.9 L879.8,83.7 L886.4,91.9 L891.4,100.4 L894.9,109.0 L896.8,117.9 L929.7,395.3 L930.0,405.7 L919.2,609.9 L917.7,620.4 L914.5,630.8 L909.6,641.0 L902.9,650.8 L894.6,660.1 L884.8,668.9 L873.4,677.0 L860.7,684.4 L846.8,691.0 L831.7,696.7 L815.6,701.5 L798.8,705.2 L781.3,707.9 L763.4,709.6 L745.2,710.1 L214.8,710.1 L196.6,709.6 L178.7,707.9 L161.2,705.2 L144.4,701.5 L128.3,696.7 L113.2,691.0 L99.3,684.4 L86.6,677.0 L75.2,668.9 L65.4,660.1 L57.1,650.8 L50.4,641.0 L45.5,630.8 L42.3,620.4 L40.8,609.9 Z"
+      stroke-width="40"
+    />
+    <path
+      class="draw"
+      pathLength="1"
+      d="M719.0,30.0 L735.4,30.4 L751.8,31.6 L767.9,33.7 L783.6,36.5 L798.8,40.1 L813.4,44.5 L827.1,49.6 L840.0,55.3 L851.8,61.6 L862.4,68.5 L871.8,75.9 L879.8,83.7 L886.4,91.9 L891.4,100.4 L894.9,109.0 L896.8,117.9 L929.7,395.3 L930.0,405.7 L928.5,415.9 L925.3,426.0 L920.2,435.9 L913.4,445.4 L905.0,454.5 L894.9,463.1 L883.3,471.0 L870.3,478.2 L856.0,484.6 L840.5,490.2 L824.1,494.8 L806.8,498.4 L788.9,501.1 L770.6,502.7 L751.9,503.2 L208.1,503.2 L189.4,502.7 L171.1,501.1 L153.2,498.4 L135.9,494.8 L119.5,490.2 L104.0,484.6 L89.7,478.2 L76.7,471.0 L65.1,463.1 L55.0,454.5 L46.6,445.4 L39.8,435.9 L34.7,426.0 L31.5,415.9 L30.0,405.7 L30.3,395.3 L63.2,117.9 L65.1,109.0 L68.6,100.4 L73.6,91.9 L80.2,83.7 L88.2,75.9 L97.6,68.5 L108.2,61.6 L120.0,55.3 L132.9,49.6 L146.6,44.5 L161.2,40.1 L176.4,36.5 L192.1,33.7 L208.2,31.6 L224.6,30.4 L241.0,30.0 Z"
+      stroke-width="20"
+    />
+    <path
+      class="ripple"
+      d="M712.3,250.4 L712.3,258.7 L711.3,267.0 L709.3,275.2 L706.4,283.4 L702.4,291.5 L697.5,299.4 L691.5,307.2 L684.7,314.7 L676.9,322.0 L668.2,329.0 L658.7,335.7 L648.4,342.1 L637.2,348.0 L625.4,353.6 L612.9,358.7 L599.7,363.3 L586.0,367.5 L571.8,371.1 L557.2,374.2 L542.2,376.8 L526.9,378.8 L511.4,380.2 L495.7,381.1 L480.0,381.4 L464.3,381.1 L448.6,380.2 L433.1,378.8 L417.8,376.8 L402.8,374.2 L388.2,371.1 L374.0,367.5 L360.3,363.3 L347.1,358.7 L334.6,353.6 L322.8,348.0 L311.6,342.1 L301.3,335.7 L291.8,329.0 L283.1,322.0 L275.3,314.7 L268.5,307.2 L262.5,299.4 L257.6,291.5 L253.6,283.4 L250.7,275.2 L248.7,267.0 L247.7,258.7 L247.7,250.4 L248.8,242.1 L250.8,234.0 L253.7,225.9 L257.7,218.0 L262.5,210.2 L268.2,202.6 L274.8,195.3 L282.3,188.2 L290.5,181.5 L299.5,175.0 L309.3,168.9 L319.7,163.1 L330.8,157.7 L342.4,152.8 L354.6,148.2 L367.3,144.1 L380.4,140.4 L393.9,137.2 L407.7,134.4 L421.8,132.2 L436.2,130.4 L450.7,129.2 L465.3,128.4 L480.0,128.2 L494.7,128.4 L509.3,129.2 L523.8,130.4 L538.2,132.2 L552.3,134.4 L566.1,137.2 L579.6,140.4 L592.7,144.1 L605.4,148.2 L617.6,152.8 L629.2,157.7 L640.3,163.1 L650.7,168.9 L660.5,175.0 L669.5,181.5 L677.7,188.2 L685.2,195.3 L691.8,202.6 L697.5,210.2 L702.3,218.0 L706.3,225.9 L709.2,234.0 L711.2,242.1 Z"
+      stroke-width="20"
+      opacity="0"
+    />
+    <path
+      class="ripple later"
+      d="M712.3,250.4 L712.3,258.7 L711.3,267.0 L709.3,275.2 L706.4,283.4 L702.4,291.5 L697.5,299.4 L691.5,307.2 L684.7,314.7 L676.9,322.0 L668.2,329.0 L658.7,335.7 L648.4,342.1 L637.2,348.0 L625.4,353.6 L612.9,358.7 L599.7,363.3 L586.0,367.5 L571.8,371.1 L557.2,374.2 L542.2,376.8 L526.9,378.8 L511.4,380.2 L495.7,381.1 L480.0,381.4 L464.3,381.1 L448.6,380.2 L433.1,378.8 L417.8,376.8 L402.8,374.2 L388.2,371.1 L374.0,367.5 L360.3,363.3 L347.1,358.7 L334.6,353.6 L322.8,348.0 L311.6,342.1 L301.3,335.7 L291.8,329.0 L283.1,322.0 L275.3,314.7 L268.5,307.2 L262.5,299.4 L257.6,291.5 L253.6,283.4 L250.7,275.2 L248.7,267.0 L247.7,258.7 L247.7,250.4 L248.8,242.1 L250.8,234.0 L253.7,225.9 L257.7,218.0 L262.5,210.2 L268.2,202.6 L274.8,195.3 L282.3,188.2 L290.5,181.5 L299.5,175.0 L309.3,168.9 L319.7,163.1 L330.8,157.7 L342.4,152.8 L354.6,148.2 L367.3,144.1 L380.4,140.4 L393.9,137.2 L407.7,134.4 L421.8,132.2 L436.2,130.4 L450.7,129.2 L465.3,128.4 L480.0,128.2 L494.7,128.4 L509.3,129.2 L523.8,130.4 L538.2,132.2 L552.3,134.4 L566.1,137.2 L579.6,140.4 L592.7,144.1 L605.4,148.2 L617.6,152.8 L629.2,157.7 L640.3,163.1 L650.7,168.9 L660.5,175.0 L669.5,181.5 L677.7,188.2 L685.2,195.3 L691.8,202.6 L697.5,210.2 L702.3,218.0 L706.3,225.9 L709.2,234.0 L711.2,242.1 Z"
+      stroke-width="20"
+      opacity="0"
+    />
+    <path
+      class="draw button"
+      pathLength="1"
+      d="M712.3,250.4 L712.3,258.7 L711.3,267.0 L709.3,275.2 L706.4,283.4 L702.4,291.5 L697.5,299.4 L691.5,307.2 L684.7,314.7 L676.9,322.0 L668.2,329.0 L658.7,335.7 L648.4,342.1 L637.2,348.0 L625.4,353.6 L612.9,358.7 L599.7,363.3 L586.0,367.5 L571.8,371.1 L557.2,374.2 L542.2,376.8 L526.9,378.8 L511.4,380.2 L495.7,381.1 L480.0,381.4 L464.3,381.1 L448.6,380.2 L433.1,378.8 L417.8,376.8 L402.8,374.2 L388.2,371.1 L374.0,367.5 L360.3,363.3 L347.1,358.7 L334.6,353.6 L322.8,348.0 L311.6,342.1 L301.3,335.7 L291.8,329.0 L283.1,322.0 L275.3,314.7 L268.5,307.2 L262.5,299.4 L257.6,291.5 L253.6,283.4 L250.7,275.2 L248.7,267.0 L247.7,258.7 L247.7,250.4 L248.8,242.1 L250.8,234.0 L253.7,225.9 L257.7,218.0 L262.5,210.2 L268.2,202.6 L274.8,195.3 L282.3,188.2 L290.5,181.5 L299.5,175.0 L309.3,168.9 L319.7,163.1 L330.8,157.7 L342.4,152.8 L354.6,148.2 L367.3,144.1 L380.4,140.4 L393.9,137.2 L407.7,134.4 L421.8,132.2 L436.2,130.4 L450.7,129.2 L465.3,128.4 L480.0,128.2 L494.7,128.4 L509.3,129.2 L523.8,130.4 L538.2,132.2 L552.3,134.4 L566.1,137.2 L579.6,140.4 L592.7,144.1 L605.4,148.2 L617.6,152.8 L629.2,157.7 L640.3,163.1 L650.7,168.9 L660.5,175.0 L669.5,181.5 L677.7,188.2 L685.2,195.3 L691.8,202.6 L697.5,210.2 L702.3,218.0 L706.3,225.9 L709.2,234.0 L711.2,242.1 Z"
+      stroke-width="20"
+    />
+    <path
+      class="draw"
+      pathLength="1"
+      d="M503.0,70.6 L502.6,71.3 L502.3,72.0 L502.0,72.8 L501.8,73.5 L501.6,74.2 L501.5,74.9 L501.4,75.6 L501.4,76.4 L501.4,77.1 L501.5,77.8 L501.7,78.5 L501.8,79.2 L502.1,80.0 L502.4,80.7 L502.7,81.4 L503.1,82.1 M529.3,70.6 L529.7,71.3 L530.1,72.0 L530.4,72.8 L530.6,73.5 L530.8,74.2 L531.0,74.9 L531.0,75.6 L531.1,76.4 L531.1,77.1 L531.0,77.8 L530.9,78.5 L530.7,79.2 L530.5,80.0 L530.2,80.7 L529.9,81.4 L529.5,82.1"
+      stroke-width="8"
+    />
+  </g>
+  <g fill="currentColor">
+    <path
+      d="M443.5,76.4 L443.3,77.3 L442.6,78.2 L441.4,79.0 L439.9,79.6 L438.2,80.0 L436.3,80.1 L434.4,80.0 L432.7,79.6 L431.2,79.0 L430.1,78.2 L429.4,77.3 L429.1,76.4 L429.4,75.4 L430.1,74.5 L431.3,73.7 L432.8,73.1 L434.5,72.8 L436.4,72.6 L438.2,72.8 L440.0,73.1 L441.5,73.7 L442.6,74.5 L443.3,75.4 Z"
+    />
+    <path
+      d="M522.0,76.4 L521.8,77.1 L521.3,77.9 L520.3,78.5 L519.2,79.0 L517.8,79.3 L516.3,79.4 L514.8,79.3 L513.4,79.0 L512.2,78.5 L511.3,77.9 L510.7,77.1 L510.5,76.4 L510.7,75.6 L511.2,74.9 L512.1,74.2 L513.3,73.8 L514.7,73.5 L516.2,73.4 L517.7,73.5 L519.1,73.8 L520.3,74.2 L521.2,74.9 L521.8,75.6 Z"
+    />
+  </g>
+</svg>
+<!-- end of the bridge -->
+
 <div class="homey-form-group">
   <p class="intro" data-i18n="link.intro"></p>
   <ul id="bridges"></ul>
   <p class="status" id="status" role="status"></p>
 </div>
 
-<button class="homey-button-primary-full" id="next" type="button" data-i18n="buttons.next"></button>
-
 <script type="application/javascript">
   (function () {
     var list = document.getElementById('bridges');
     var status = document.getElementById('status');
-    var timer = null;
-    // once the user moves on, nothing here asks the bridges again or moves on a second time
-    var done = false;
-
-    function next() {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      Homey.nextView();
-    }
+    var drawing = document.querySelector('.drawing');
+    // each bridge's row by its name, updated in place so a turning ring keeps turning
+    var rows = new Map();
+    var MARKS = {
+      waiting: '<circle cx="10" cy="10" r="8" stroke-dasharray="38 13"/>',
+      linked: '<circle cx="10" cy="10" r="8"/><path class="tick" d="M6.2 10.4 9 13.2 13.8 7.8"/>',
+      failed: '<circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.01"/>',
+    };
 
     function stateOf(bridge) {
+      if (bridge.linked) return 'linked';
+      if (bridge.problem) return 'failed';
+      return 'waiting';
+    }
+
+    function textOf(bridge) {
       if (bridge.linked) return Homey.__('link.linked');
       if (bridge.problem) return Homey.__('link.failed', { message: bridge.problem });
       return Homey.__('link.press');
     }
 
+    function rowOf(name) {
+      var row = rows.get(name);
+      if (row) return row;
+      var item = document.createElement('li');
+      item.className = 'bridge';
+      var mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      mark.setAttribute('viewBox', '0 0 20 20');
+      mark.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.className = 'name';
+      label.textContent = name;
+      var state = document.createElement('span');
+      state.className = 'state';
+      item.append(mark, label, state);
+      list.append(item);
+      row = { item: item, mark: mark, state: state, shown: null };
+      rows.set(name, row);
+      return row;
+    }
+
     function render(bridges) {
-      list.textContent = '';
+      var seen = new Set();
       bridges.forEach(function (bridge) {
-        var item = document.createElement('li');
-        item.className = 'bridge';
-        var name = document.createElement('span');
-        name.textContent = bridge.name;
-        var state = document.createElement('span');
-        state.className = 'state';
-        state.textContent = stateOf(bridge);
-        item.append(name, state);
-        list.append(item);
+        var row = rowOf(bridge.name);
+        var shown = stateOf(bridge);
+        seen.add(bridge.name);
+        row.state.textContent = textOf(bridge);
+        // a new mark only when the state changes, so the check draws once
+        if (row.shown !== shown) {
+          row.shown = shown;
+          row.mark.setAttribute('class', 'mark ' + shown);
+          row.mark.innerHTML = MARKS[shown];
+        }
+      });
+      rows.forEach(function (row, name) {
+        if (seen.has(name)) return;
+        row.item.remove();
+        rows.delete(name);
       });
       status.textContent = bridges.length === 0 ? Homey.__('link.none') : '';
+      // the drawing's button stops calling once there is nothing left to press
+      drawing.classList.toggle(
+        'linked',
+        bridges.length > 0 &&
+          bridges.every(function (bridge) {
+            return bridge.linked;
+          }),
+      );
       return bridges;
     }
 
-    // asks every bridge without a key, once a second, while the page is open
-    function poll() {
-      Homey.emit('link')
-        .then(render)
-        .catch(function (error) {
-          status.textContent = (error && error.message) || String(error);
-        })
-        .then(function () {
-          if (!done) timer = setTimeout(poll, 1000);
-        });
+    function showError(error) {
+      status.textContent = (error && error.message) || String(error);
     }
 
-    document.getElementById('next').addEventListener('click', next);
-
-    Homey.emit('bridges')
-      .then(render)
-      .then(function (bridges) {
-        var waiting = bridges.some(function (bridge) {
-          return !bridge.linked;
-        });
-        // with every bridge linked there is nothing to press
-        if (bridges.length > 0 && !waiting) next();
-        else if (!done) poll();
-      })
-      .catch(function (error) {
-        status.textContent = (error && error.message) || String(error);
+    // asks every bridge without a key, once a second, until each has given one, and looks again
+    // while none is found; Homey's own button moves on
+    function poll(bridges) {
+      var waiting = bridges.some(function (bridge) {
+        return !bridge.linked;
       });
+      if (bridges.length > 0 && !waiting) return;
+      setTimeout(function () {
+        Homey.emit('link')
+          .then(render)
+          .then(poll, function (error) {
+            showError(error);
+            poll(bridges);
+          });
+      }, 1000);
+    }
+
+    Homey.emit('bridges').then(render).then(poll, showError);
   })();
 </script>

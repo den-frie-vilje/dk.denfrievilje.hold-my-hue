@@ -7,9 +7,6 @@
     "none": "Recherche des ponts Hue sur le réseau…",
     "failed": "Connexion impossible : __message__"
   },
-  "buttons": {
-    "next": "Suivant"
-  },
   "device": {
     "connecting": "Connexion au Hue Bridge…",
     "unreachable": "Le Hue Bridge est injoignable.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "Le Hue Bridge n'accepte plus Homey. Revenez en arrière et appuyez de nouveau sur son bouton central."
+  },
+  "button": {
+    "default": "Bouton __number__"
   }
 }

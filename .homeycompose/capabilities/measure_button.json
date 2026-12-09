@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Last button",
+    "nl": "Laatste knop",
+    "de": "Letzte Taste",
+    "fr": "Dernier bouton",
+    "it": "Ultimo pulsante",
+    "sv": "Senaste knapp",
+    "no": "Siste knapp",
+    "es": "Último botón",
+    "da": "Seneste knap",
+    "ru": "Последняя кнопка",
+    "pl": "Ostatni przycisk",
+    "ko": "마지막 버튼",
+    "ar": "آخر زر"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "insights": false
+}

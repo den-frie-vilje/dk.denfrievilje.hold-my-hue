@@ -14,10 +14,10 @@ of the frame's width, with slightly rounded corners. The keys' bands and their u
 measured on the product photo in Smartkontakten.dk's datasheet (v3.3, page 1): a top key, a narrow
 blank strip and a bottom key at 0.395 and 0.611 of the keys' height. Nothing is traced from the photo.
 
-The app icon is drawn positive: the switch's surfaces are solid, and every line on it (the gap
-around the keys, the gaps between them, the marks and the two Lucide icons) is cut out of them, so
-it still reads when Homey shows the icon as one colour. The driver icon is a line drawing in the
-perspective of Homey's own four-button controller icon.
+Both icons are line drawings in Athom's weights. The app icon shows the switch from the front: its
+frame is the outline, and the gaps between the keys, the marks and the two Lucide icons are the
+detail lines. The driver icon shows it plain, in the perspective of Homey's own four-button
+controller icon.
 """
 
 import math
@@ -148,29 +148,31 @@ def path(points, closed: bool, weight: int) -> str:
 
 
 def app_icon() -> str:
-    """The switch from the front, solid, a thermometer on its top key and a speaker on its bottom."""
+    """The switch from the front in lines, a thermometer on its top key and a speaker on its bottom:
+    the frame is the 40 px outline, and the keys fill it."""
     e0, e1 = EDGE, CANVAS - EDGE
     size = e1 - e0
-    frame = size * FIELD_INSET  # the frame's width, out to the gap around the keys
-    gap0, gap1 = e0 + frame + INNER / 2, e1 - frame - INNER / 2  # the gap's centre line
-    keys0, keys1 = e0 + frame + INNER, e1 - frame - INNER
+    middle = OUTER / 2  # the outline's centre line, in from the canvas's edge
+    keys0, keys1 = e0 + OUTER, e1 - OUTER
     keys = keys1 - keys0
     top_split, strip_split = keys0 + keys * TOP_KEY_END, keys0 + keys * STRIP_END
-    radius = keys * FIELD_RADIUS
     top_centre = (CANVAS / 2, (keys0 + top_split - INNER / 2) / 2)
     bottom_centre = (CANVAS / 2, (strip_split + INNER / 2 + keys1) / 2)
     glyph_height = (top_split - INNER / 2 - keys0) * 0.6
-    cuts = [
-        stroked(outline(rounded(gap0, gap0, gap1, gap1, radius + INNER / 2))),
-        stroked(outline(f'M{gap0},{top_split} H{gap1} M{gap0},{strip_split} H{gap1}')),
+    frame = rounded(
+        e0 + middle, e0 + middle, e1 - middle, e1 - middle, size * FRAME_RADIUS - middle
+    )
+    lines = [
+        stroked(outline(frame), OUTER),
+        stroked(outline(f'M{keys0},{top_split} H{keys1} M{keys0},{strip_split} H{keys1}')),
         *glyph_cut('thermometer', top_centre, glyph_height, THERMOMETER),
         *glyph_cut('volume-2', bottom_centre, glyph_height * 17.6 / 22, VOLUME),
         *marks_cut(keys0, keys1, top_centre[1]),
         *marks_cut(keys0, keys1, bottom_centre[1]),
     ]
-    shape = outline(rounded(e0, e0, e1, e1, size * FRAME_RADIUS))
-    for cut in cuts:
-        shape = pathops.op(shape, cut, pathops.PathOp.DIFFERENCE)
+    shape = lines[0]
+    for line in lines[1:]:
+        shape = pathops.op(shape, line, pathops.PathOp.UNION)
     shape.convertConicsToQuads()
     pen = SVGPathPen(None, ntos=lambda value: f'{value:.1f}'.rstrip('0').rstrip('.'))
     shape.draw(pen)
@@ -288,6 +290,11 @@ def preview_page(icons: list[Path]) -> None:
             sources / 'living-room.png',
         ]
     )
+    # the link-button view's drawing, with the view's own styles; Homey's variables stood in for
+    view = PAIR_VIEW.read_text()
+    view_style = view[view.index('<style>') : view.index('</style>') + len('</style>')]
+    drawing = bridge_drawing()
+    homey = '--homey-text-color:#1f1d1a;--homey-color-highlight:#2b8af7;--homey-su-3:24px'
     (
         BUILD / 'preview.html'
     ).write_text(f"""<!doctype html><meta charset="utf-8"><title>Hold my Hue art</title>
@@ -301,6 +308,10 @@ img{{max-width:100%;border-radius:8px;display:block}}
 <p>The icons as Homey shows them, at 240, 64 and 32 px.</p>
 <h2>App icon: white on the brand colour ({brand}), and the colour on white</h2><div class="row">{tiles(icons[0], COLOURS[0])}</div>
 <h2>Driver icon: black, and white in dark mode</h2><div class="row">{tiles(icons[1], COLOURS[1])}</div>
+<h2>The bridge on the link-button view: waiting for its button, and linked (reload to draw it again)</h2>
+{view_style}
+<div class="row" style="{homey};background:#fff;padding:24px;border-radius:12px;width:fit-content">
+{drawing}{drawing.replace('class="drawing"', 'class="drawing linked"')}</div>
 <h2>App image</h2><img src="../../assets/images/xlarge.jpg" width="1000">
 <h2>Its parts: the generated room, and the switch rendered from the front</h2>
 <div class="row"><img src="../sources/generated/living-room.png" width="600"><img class="cut" src="switch-wall.png" width="400"></div>
@@ -311,6 +322,124 @@ img{{max-width:100%;border-radius:8px;display:block}}
 <p>The room in use is the last one; the switches were replaced by the Blender renders.</p>
 <div class="row">{generated}</div>
 """)
+
+
+# The Hue Bridge Pro's top face, 92.3 mm square, measured by code on Signify's straight top view: its
+# corners rounded at 0.206 of its width, the link button 0.537 of its width across and centred, at
+# 0.498 of the depth, and two lights 0.110 of the depth from the back, a dot 0.0175 across at 0.447
+# of the width and a bracketed dot 0.046 by 0.027 at 0.544. The "hue" lettering on the button is
+# Signify's and is left out.
+BRIDGE_CORNER = 0.206
+BRIDGE_BUTTON = 0.537 / 2
+BRIDGE_BUTTON_DEPTH = 0.498
+BRIDGE_LIGHTS = 0.110
+BRIDGE_HEIGHT = 26 / 92.3
+# lying down, seen from in front and above at this many degrees, from this many of its widths away:
+# far enough for a slight perspective
+BRIDGE_ELEVATION, BRIDGE_DISTANCE = 33, 6.5
+PAIR_VIEW = ROOT / '.homeycompose' / 'drivers' / 'pair' / 'link_button' / 'index.html'
+DRAWING_START, DRAWING_END = (
+    '<!-- the bridge, drawn by tools/icons.py -->',
+    '<!-- end of the bridge -->',
+)
+
+
+def bridge_drawing() -> str:
+    """The Hue Bridge on the link-button view, lying down and seen from in front and above, in
+    Homey's lines: the silhouette 40 px, the edge between its top and its front and the button 20 px.
+    Classes carry the view's animation; presentation attributes let it stand without the view's
+    styles."""
+    # x across, y from the back towards the viewer, z up; the top face is z = 0, one width square
+    angle = math.radians(BRIDGE_ELEVATION)
+    camera = (0.5, 0.5 + BRIDGE_DISTANCE * math.cos(angle), BRIDGE_DISTANCE * math.sin(angle))
+    up = (0, -math.sin(angle), math.cos(angle))
+    forward = (0, -math.cos(angle), -math.sin(angle))
+
+    def seen(x: float, y: float, z: float = 0.0) -> tuple[float, float]:
+        v = (x - camera[0], y - camera[1], z - camera[2])
+        depth = sum(a * b for a, b in zip(v, forward))
+        return v[0] / depth, -sum(a * b for a, b in zip(v, up)) / depth
+
+    def ring(cx: float, cy: float, r: float, steps: int = 96):
+        return [
+            seen(
+                cx + r * math.cos(2 * math.pi * i / steps),
+                cy + r * math.sin(2 * math.pi * i / steps),
+            )
+            for i in range(steps)
+        ]
+
+    top = [seen(x, y) for x, y in rounded_rect(0, 0, 1, 1, BRIDGE_CORNER, 16)]
+    bottom = [seen(x, y, -BRIDGE_HEIGHT) for x, y in rounded_rect(0, 0, 1, 1, BRIDGE_CORNER, 16)]
+    silhouette = hull(top + bottom)
+    button = ring(0.5, BRIDGE_BUTTON_DEPTH, BRIDGE_BUTTON)
+    # the bracketed light's brackets: each stroke 0.016 of the width out, bowing out 0.002
+    brackets = [
+        [
+            seen(0.544 + side * (0.016 + 0.002 * (1 - t * t)), BRIDGE_LIGHTS + t * 0.0135)
+            for t in (i / 8 - 1 for i in range(17))
+        ]
+        for side in (-1, 1)
+    ]
+    lights = [ring(0.447, BRIDGE_LIGHTS, 0.0175 / 2, 24), ring(0.544, BRIDGE_LIGHTS, 0.014 / 2, 24)]
+
+    # fitted to the canvas's width as Homey's icons are, the outline's ink EDGE from its sides, and
+    # the canvas cut to the drawing's height
+    xs, ys = [x for x, _ in silhouette], [y for _, y in silhouette]
+    scale = (CANVAS - 2 * EDGE - OUTER) / (max(xs) - min(xs))
+    dx = CANVAS / 2 - (min(xs) + max(xs)) / 2 * scale
+    dy = EDGE + OUTER / 2 - min(ys) * scale
+    height = round((max(ys) - min(ys)) * scale + 2 * EDGE + OUTER)
+
+    def d(points, closed: bool = True) -> str:
+        return (
+            'M'
+            + ' L'.join(f'{x * scale + dx:.1f},{y * scale + dy:.1f}' for x, y in points)
+            + (' Z' if closed else '')
+        )
+
+    return f"""<svg class="drawing" viewBox="0 0 {CANVAS} {height}" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" pathLength="1" d="{d(silhouette)}" stroke-width="{OUTER}"/>
+      <path class="draw" pathLength="1" d="{d(top)}" stroke-width="{INNER}"/>
+      <path class="ripple" d="{d(button)}" stroke-width="{INNER}" opacity="0"/>
+      <path class="ripple later" d="{d(button)}" stroke-width="{INNER}" opacity="0"/>
+      <path class="draw button" pathLength="1" d="{d(button)}" stroke-width="{INNER}"/>
+      <path class="draw" pathLength="1" d="{' '.join(d(b, closed=False) for b in brackets)}" stroke-width="8"/>
+    </g>
+    <g fill="currentColor">
+      {''.join(f'<path d="{d(light)}"/>' for light in lights)}
+    </g>
+  </svg>"""
+
+
+def hull(points):
+    """The convex hull of points in the plane, counter-clockwise (Andrew's monotone chain)."""
+    points = sorted(set(points))
+
+    def turn(o, a, b) -> float:
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for point in points:
+        while len(lower) >= 2 and turn(lower[-2], lower[-1], point) <= 0:
+            lower.pop()
+        lower.append(point)
+    for point in reversed(points):
+        while len(upper) >= 2 and turn(upper[-2], upper[-1], point) <= 0:
+            upper.pop()
+        upper.append(point)
+    return lower[:-1] + upper[:-1]
+
+
+def draw_bridge() -> str:
+    """Writes the bridge drawing into the link-button view, between its markers; returns it."""
+    drawing = bridge_drawing()
+    ElementTree.fromstring(drawing)
+    view = PAIR_VIEW.read_text()
+    start, end = view.index(DRAWING_START) + len(DRAWING_START), view.index(DRAWING_END)
+    PAIR_VIEW.write_text(view[:start] + '\n  ' + drawing + '\n  ' + view[end:])
+    return drawing
 
 
 def main() -> None:
@@ -336,11 +465,13 @@ def main() -> None:
     for target, svg in targets.items():
         ElementTree.fromstring(svg)  # an icon that is not well-formed XML shows nothing in Homey
         target.write_text(svg)
+    draw_bridge()
     preview(list(targets))
     preview_page(list(targets))
     print(
         'wrote',
         *[str(target.relative_to(ROOT)) for target in targets],
+        f'the bridge in {PAIR_VIEW.relative_to(ROOT)},',
         'and art/build/icons-preview.png, art/build/preview.html',
     )
 

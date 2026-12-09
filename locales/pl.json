@@ -7,9 +7,6 @@
     "none": "Wyszukiwanie urządzeń Hue Bridge w sieci…",
     "failed": "Nie można nawiązać połączenia: __message__"
   },
-  "buttons": {
-    "next": "Dalej"
-  },
   "device": {
     "connecting": "Łączenie z Hue Bridge…",
     "unreachable": "Nie można połączyć się z Hue Bridge.",
@@ -20,5 +17,8 @@
   },
   "pair": {
     "refused": "Hue Bridge nie akceptuje już Homey. Wróć i ponownie naciśnij jego środkowy przycisk."
+  },
+  "button": {
+    "default": "Przycisk __number__"
   }
 }

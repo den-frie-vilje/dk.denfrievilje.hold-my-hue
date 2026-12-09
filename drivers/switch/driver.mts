@@ -11,6 +11,7 @@ import {
 } from '../../lib/HueBridge.mts';
 import type { Resource } from '../../lib/HueBridge.mts';
 import type SwitchDevice from './device.mts';
+import type { ButtonChoice } from './device.mts';
 
 /** What a switch keeps between restarts: its bridge, and the control id of each of its buttons. */
 export interface SwitchStore {
@@ -38,27 +39,31 @@ export default class SwitchDriver extends Homey.Driver {
    * bind another device's value to a hold.
    */
   override async onInit(): Promise<void> {
+    const buttonChoices = async (query: string, args: { device: SwitchDevice }) =>
+      args.device.buttonChoices(query);
     const ramp = this.homey.flow.getActionCard('ramp');
+    ramp.registerArgumentAutocompleteListener('button', buttonChoices);
     ramp.registerArgumentAutocompleteListener('target', async (query: string) =>
       rampChoices(Object.values(await (await this.#app.devicesApi()).getDevices()), query),
     );
     ramp.registerRunListener(
       async (args: {
         device: SwitchDevice;
-        button: string;
+        button: ButtonChoice;
         target: RampChoice;
         change: number;
       }) => {
-        await args.device.bindToHold(args.button, args.target, args.change);
+        await args.device.bindToHold(args.button.id, args.target, args.change);
       },
     );
-    for (const id of ['pressed', 'hold_started', 'held', 'released'])
-      this.homey.flow
-        .getDeviceTriggerCard(id)
-        .registerRunListener(
-          async (args: { button: string }, state: { button: string }) =>
-            args.button === state.button,
-        );
+    for (const id of ['pressed', 'hold_started', 'held', 'released']) {
+      const card = this.homey.flow.getDeviceTriggerCard(id);
+      card.registerArgumentAutocompleteListener('button', buttonChoices);
+      card.registerRunListener(
+        async (args: { button: ButtonChoice }, state: { button: string }) =>
+          args.button.id === state.button,
+      );
+    }
   }
 
   /**

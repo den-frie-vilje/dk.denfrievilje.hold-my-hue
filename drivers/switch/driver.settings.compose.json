@@ -18,19 +18,19 @@
       "ar": "الوقت بين الخطوات"
     },
     "hint": {
-      "en": "How often Still being held runs while a button is held.",
-      "nl": "Hoe vaak “Wordt nog steeds ingedrukt gehouden” wordt uitgevoerd terwijl een knop ingedrukt wordt gehouden.",
-      "de": "Wie oft „Wird weiterhin gedrückt gehalten“ ausgeführt wird, während eine Taste gedrückt gehalten wird.",
-      "fr": "À quelle fréquence « Est toujours maintenu enfoncé » se déclenche tant qu'un bouton est maintenu enfoncé.",
-      "it": "Ogni quanto si attiva «È ancora tenuto premuto» mentre un pulsante è tenuto premuto.",
-      "sv": "Hur ofta ”Hålls fortfarande intryckt” körs medan en knapp hålls intryckt.",
-      "no": "Hvor ofte «Holdes fortsatt inne» kjøres mens en knapp holdes inne.",
-      "es": "Con qué frecuencia se ejecuta «Se sigue manteniendo pulsado» mientras se mantiene pulsado un botón.",
-      "da": "Hvor ofte Holdes stadig nede kører, mens en knap holdes nede.",
-      "ru": "Как часто срабатывает «По-прежнему удерживается», пока кнопка удерживается.",
-      "pl": "Jak często uruchamia się „Jest nadal przytrzymywany”, gdy przycisk jest przytrzymywany.",
-      "ko": "버튼을 누르고 있는 동안 '계속 누르고 있으면'이 실행되는 간격이에요.",
-      "ar": "مدى تكرار تشغيل «لا يزال الضغط مستمرًا» أثناء الضغط المطول على زر."
+      "en": "How often “While a button is held down” runs.",
+      "nl": "Hoe vaak “Zolang een knop ingedrukt wordt gehouden” wordt uitgevoerd.",
+      "de": "Wie oft „Solange eine Taste gedrückt gehalten wird“ ausgeführt wird.",
+      "fr": "À quelle fréquence « Tant qu'un bouton est maintenu enfoncé » se déclenche.",
+      "it": "Ogni quanto si attiva «Finché un pulsante è tenuto premuto».",
+      "sv": "Hur ofta ”Medan en knapp hålls intryckt” körs.",
+      "no": "Hvor ofte «Mens en knapp holdes inne» kjøres.",
+      "es": "Con qué frecuencia se ejecuta «Mientras se mantiene pulsado un botón».",
+      "da": "Hvor ofte »Mens en knap holdes nede« kører.",
+      "ru": "Как часто срабатывает «Пока удерживается кнопка».",
+      "pl": "Jak często uruchamia się „Gdy przycisk jest przytrzymywany”.",
+      "ko": "'버튼을 누르고 있는 동안'이 실행되는 간격이에요.",
+      "ar": "مدى تكرار تشغيل «أثناء الضغط المطول على زر»."
     },
     "value": 0.5,
     "units": {
@@ -53,5 +53,165 @@
       "max": 2,
       "step": 0.1
     }
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Button names",
+      "nl": "Knopnamen",
+      "de": "Tastennamen",
+      "fr": "Noms des boutons",
+      "it": "Nomi dei pulsanti",
+      "sv": "Knappnamn",
+      "no": "Knappenavn",
+      "es": "Nombres de los botones",
+      "da": "Knapnavne",
+      "ru": "Названия кнопок",
+      "pl": "Nazwy przycisków",
+      "ko": "버튼 이름",
+      "ar": "أسماء الأزرار"
+    },
+    "children": [
+      {
+        "id": "button_name_1",
+        "type": "text",
+        "label": {
+          "en": "Button 1",
+          "nl": "Knop 1",
+          "de": "Taste 1",
+          "fr": "Bouton 1",
+          "it": "Pulsante 1",
+          "sv": "Knapp 1",
+          "no": "Knapp 1",
+          "es": "Botón 1",
+          "da": "Knap 1",
+          "ru": "Кнопка 1",
+          "pl": "Przycisk 1",
+          "ko": "버튼 1",
+          "ar": "الزر 1"
+        },
+        "hint": {
+          "en": "Its name in your Flows, such as Top left. Which button is number 1 depends on the switch’s model.",
+          "nl": "Zijn naam in je Flows, zoals Linksboven. Welke knop nummer 1 is, hangt af van het model van de schakelaar.",
+          "de": "Ihr Name in Ihren Flows, etwa Oben links. Welche Taste die Nummer 1 ist, hängt vom Modell des Switches ab.",
+          "fr": "Son nom dans vos Flows, par exemple En haut à gauche. Le bouton numéro 1 dépend du modèle de l’interrupteur.",
+          "it": "Il suo nome nei tuoi Flow, ad esempio In alto a sinistra. Quale pulsante sia il numero 1 dipende dal modello dell’interruttore.",
+          "sv": "Dess namn i dina Flows, till exempel Uppe till vänster. Vilken knapp som är nummer 1 beror på brytarens modell.",
+          "no": "Navnet i Flow-ene dine, for eksempel Øverst til venstre. Hvilken knapp som er nummer 1, avhenger av switchens modell.",
+          "es": "Su nombre en tus Flows, por ejemplo Arriba a la izquierda. Qué botón es el número 1 depende del modelo del interruptor.",
+          "da": "Dens navn i dine Flows, fx Øverst til venstre. Hvilken knap der er nummer 1, afhænger af kontaktens model.",
+          "ru": "Её название в ваших Flow, например «Вверху слева». Какая кнопка имеет номер 1, зависит от модели выключателя.",
+          "pl": "Jego nazwa w Twoich Flow, np. Górny lewy. To, który przycisk ma numer 1, zależy od modelu przełącznika.",
+          "ko": "Flow에서 쓰는 이름이에요(예: 왼쪽 위). 몇 번 버튼이 어느 것인지는 스위치 모델에 따라 달라요.",
+          "ar": "اسمه في Flows، مثل أعلى اليسار. يعتمد أي زر يحمل الرقم 1 على طراز المفتاح."
+        },
+        "value": ""
+      },
+      {
+        "id": "button_name_2",
+        "type": "text",
+        "label": {
+          "en": "Button 2",
+          "nl": "Knop 2",
+          "de": "Taste 2",
+          "fr": "Bouton 2",
+          "it": "Pulsante 2",
+          "sv": "Knapp 2",
+          "no": "Knapp 2",
+          "es": "Botón 2",
+          "da": "Knap 2",
+          "ru": "Кнопка 2",
+          "pl": "Przycisk 2",
+          "ko": "버튼 2",
+          "ar": "الزر 2"
+        },
+        "hint": {
+          "en": "Its name in your Flows, such as Top left. Which button is number 2 depends on the switch’s model.",
+          "nl": "Zijn naam in je Flows, zoals Linksboven. Welke knop nummer 2 is, hangt af van het model van de schakelaar.",
+          "de": "Ihr Name in Ihren Flows, etwa Oben links. Welche Taste die Nummer 2 ist, hängt vom Modell des Switches ab.",
+          "fr": "Son nom dans vos Flows, par exemple En haut à gauche. Le bouton numéro 2 dépend du modèle de l’interrupteur.",
+          "it": "Il suo nome nei tuoi Flow, ad esempio In alto a sinistra. Quale pulsante sia il numero 2 dipende dal modello dell’interruttore.",
+          "sv": "Dess namn i dina Flows, till exempel Uppe till vänster. Vilken knapp som är nummer 2 beror på brytarens modell.",
+          "no": "Navnet i Flow-ene dine, for eksempel Øverst til venstre. Hvilken knapp som er nummer 2, avhenger av switchens modell.",
+          "es": "Su nombre en tus Flows, por ejemplo Arriba a la izquierda. Qué botón es el número 2 depende del modelo del interruptor.",
+          "da": "Dens navn i dine Flows, fx Øverst til venstre. Hvilken knap der er nummer 2, afhænger af kontaktens model.",
+          "ru": "Её название в ваших Flow, например «Вверху слева». Какая кнопка имеет номер 2, зависит от модели выключателя.",
+          "pl": "Jego nazwa w Twoich Flow, np. Górny lewy. To, który przycisk ma numer 2, zależy od modelu przełącznika.",
+          "ko": "Flow에서 쓰는 이름이에요(예: 왼쪽 위). 몇 번 버튼이 어느 것인지는 스위치 모델에 따라 달라요.",
+          "ar": "اسمه في Flows، مثل أعلى اليسار. يعتمد أي زر يحمل الرقم 2 على طراز المفتاح."
+        },
+        "value": ""
+      },
+      {
+        "id": "button_name_3",
+        "type": "text",
+        "label": {
+          "en": "Button 3",
+          "nl": "Knop 3",
+          "de": "Taste 3",
+          "fr": "Bouton 3",
+          "it": "Pulsante 3",
+          "sv": "Knapp 3",
+          "no": "Knapp 3",
+          "es": "Botón 3",
+          "da": "Knap 3",
+          "ru": "Кнопка 3",
+          "pl": "Przycisk 3",
+          "ko": "버튼 3",
+          "ar": "الزر 3"
+        },
+        "hint": {
+          "en": "Its name in your Flows, such as Top left. Which button is number 3 depends on the switch’s model.",
+          "nl": "Zijn naam in je Flows, zoals Linksboven. Welke knop nummer 3 is, hangt af van het model van de schakelaar.",
+          "de": "Ihr Name in Ihren Flows, etwa Oben links. Welche Taste die Nummer 3 ist, hängt vom Modell des Switches ab.",
+          "fr": "Son nom dans vos Flows, par exemple En haut à gauche. Le bouton numéro 3 dépend du modèle de l’interrupteur.",
+          "it": "Il suo nome nei tuoi Flow, ad esempio In alto a sinistra. Quale pulsante sia il numero 3 dipende dal modello dell’interruttore.",
+          "sv": "Dess namn i dina Flows, till exempel Uppe till vänster. Vilken knapp som är nummer 3 beror på brytarens modell.",
+          "no": "Navnet i Flow-ene dine, for eksempel Øverst til venstre. Hvilken knapp som er nummer 3, avhenger av switchens modell.",
+          "es": "Su nombre en tus Flows, por ejemplo Arriba a la izquierda. Qué botón es el número 3 depende del modelo del interruptor.",
+          "da": "Dens navn i dine Flows, fx Øverst til venstre. Hvilken knap der er nummer 3, afhænger af kontaktens model.",
+          "ru": "Её название в ваших Flow, например «Вверху слева». Какая кнопка имеет номер 3, зависит от модели выключателя.",
+          "pl": "Jego nazwa w Twoich Flow, np. Górny lewy. To, który przycisk ma numer 3, zależy od modelu przełącznika.",
+          "ko": "Flow에서 쓰는 이름이에요(예: 왼쪽 위). 몇 번 버튼이 어느 것인지는 스위치 모델에 따라 달라요.",
+          "ar": "اسمه في Flows، مثل أعلى اليسار. يعتمد أي زر يحمل الرقم 3 على طراز المفتاح."
+        },
+        "value": ""
+      },
+      {
+        "id": "button_name_4",
+        "type": "text",
+        "label": {
+          "en": "Button 4",
+          "nl": "Knop 4",
+          "de": "Taste 4",
+          "fr": "Bouton 4",
+          "it": "Pulsante 4",
+          "sv": "Knapp 4",
+          "no": "Knapp 4",
+          "es": "Botón 4",
+          "da": "Knap 4",
+          "ru": "Кнопка 4",
+          "pl": "Przycisk 4",
+          "ko": "버튼 4",
+          "ar": "الزر 4"
+        },
+        "hint": {
+          "en": "Its name in your Flows, such as Top left. Which button is number 4 depends on the switch’s model.",
+          "nl": "Zijn naam in je Flows, zoals Linksboven. Welke knop nummer 4 is, hangt af van het model van de schakelaar.",
+          "de": "Ihr Name in Ihren Flows, etwa Oben links. Welche Taste die Nummer 4 ist, hängt vom Modell des Switches ab.",
+          "fr": "Son nom dans vos Flows, par exemple En haut à gauche. Le bouton numéro 4 dépend du modèle de l’interrupteur.",
+          "it": "Il suo nome nei tuoi Flow, ad esempio In alto a sinistra. Quale pulsante sia il numero 4 dipende dal modello dell’interruttore.",
+          "sv": "Dess namn i dina Flows, till exempel Uppe till vänster. Vilken knapp som är nummer 4 beror på brytarens modell.",
+          "no": "Navnet i Flow-ene dine, for eksempel Øverst til venstre. Hvilken knapp som er nummer 4, avhenger av switchens modell.",
+          "es": "Su nombre en tus Flows, por ejemplo Arriba a la izquierda. Qué botón es el número 4 depende del modelo del interruptor.",
+          "da": "Dens navn i dine Flows, fx Øverst til venstre. Hvilken knap der er nummer 4, afhænger af kontaktens model.",
+          "ru": "Её название в ваших Flow, например «Вверху слева». Какая кнопка имеет номер 4, зависит от модели выключателя.",
+          "pl": "Jego nazwa w Twoich Flow, np. Górny lewy. To, który przycisk ma numer 4, zależy od modelu przełącznika.",
+          "ko": "Flow에서 쓰는 이름이에요(예: 왼쪽 위). 몇 번 버튼이 어느 것인지는 스위치 모델에 따라 달라요.",
+          "ar": "اسمه في Flows، مثل أعلى اليسار. يعتمد أي زر يحمل الرقم 4 على طراز المفتاح."
+        },
+        "value": ""
+      }
+    ]
   }
 ]
