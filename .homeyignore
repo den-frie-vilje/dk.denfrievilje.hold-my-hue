@@ -10,3 +10,4 @@ eslint.config.js
 .editorconfig
 ruff.toml
 .renders/
+art/
